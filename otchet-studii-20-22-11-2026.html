@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт студии ArtRaccoon, 20–22.11.2026</title>
+<meta name="description" content="С 20 по 22 ноября 2026 фон сделал 480 артов, но 59 часов стоял. Снимок на 22.11, 22:36 МСК.">
+<meta name="theme-color" content="#0b0a10">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://artraccoonis-jpg.github.io/otchet-studii-20-22-11-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ArtRaccoon studio">
+<meta property="og:title" content="Отчёт студии ArtRaccoon, 20–22.11.2026">
+<meta property="og:description" content="С 20 по 22 ноября 2026 фон сделал 480 артов, но 59 часов стоял. Снимок на 22.11, 22:36 МСК.">
+<meta property="og:url" content="https://artraccoonis-jpg.github.io/otchet-studii-20-22-11-2026.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦝</text></svg>">
+<style>
+:root{
+  --bg:#0b0a10; --card:#16131f; --card2:#1e1a2a; --line:#ffffff14;
+  --tx:#ece8f4; --dim:#b8b0c8; --mute:#8c849c;
+  --a:#ff8a3d; --a2:#c04dff; --a3:#3de0ff; --gold:#ffd36e;
+  --ok:#3dd68c; --warn:#ff8a3d; --bad:#ff5a7a; --info:#3de0ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--tx);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.55; font-size:16px;
+}
+a{color:var(--a)}
+::selection{background:var(--a2); color:#fff}
+.wrap{max-width:1100px; margin:0 auto; padding:28px 20px 64px}
+header.hero{
+  padding:36px 0 12px; border-bottom:1px solid var(--line); margin-bottom:28px;
+}
+.tag{
+  display:inline-block; padding:5px 12px; border:1px solid #ffffff30;
+  border-radius:99px; font-size:.72rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--dim); background:#ffffff08;
+}
+h1{
+  font-size:clamp(1.8rem,4.5vw,2.8rem); line-height:1.15; margin:.35em 0 .2em;
+  background:linear-gradient(90deg,var(--a),var(--gold),var(--a2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lead{color:var(--dim); font-size:1.05rem; max-width:46rem}
+.meta{color:var(--mute); font-size:.9rem; margin-top:.8rem}
+nav.toc{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:18px 22px; margin:24px 0 32px;
+}
+nav.toc strong{display:block; margin-bottom:8px; color:var(--gold); font-weight:600}
+nav.toc ol{margin:0; padding-left:1.3rem; columns:2; gap:24px}
+nav.toc li{break-inside:avoid; margin:.25rem 0}
+nav.toc a{color:var(--tx); text-decoration:none; border-bottom:1px solid #ffffff18}
+nav.toc a:hover{color:var(--a)}
+@media(max-width:700px){nav.toc ol{columns:1}}
+h2{
+  font-size:1.45rem; margin:2.2rem 0 .6rem; padding-top:.4rem;
+  color:#fff; letter-spacing:.01em;
+}
+h2 .who{color:var(--gold); font-weight:700}
+h3{font-size:1.05rem; margin:1.1rem 0 .5rem; color:var(--gold); font-weight:600}
+.caption{color:var(--mute); font-size:.88rem; margin:-.3rem 0 .9rem}
+p{margin:.55rem 0 1rem}
+.callout{
+  border-radius:14px; padding:14px 16px 14px 18px; margin:1rem 0 1.2rem;
+  background:var(--card); border:1px solid var(--line); border-left-width:4px;
+}
+.callout.info{border-left-color:var(--info)}
+.callout.warn{border-left-color:var(--warn); background:#2a1c12}
+.callout .leadname{font-weight:700; color:var(--gold); margin-right:.4rem}
+.kpis{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px; margin:16px 0 8px;
+}
+.kpi{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:14px 16px; min-height:7.2rem;
+}
+.kpi .v{font-size:1.85rem; font-weight:700; line-height:1.1; margin:.15rem 0 .35rem; color:#fff}
+.kpi.warn .v{color:var(--warn)}
+.kpi.bad .v{color:var(--bad)}
+.kpi .l{font-size:.92rem; color:var(--tx)}
+.kpi .d{font-size:.78rem; color:var(--mute); margin-top:.25rem}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.panel{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:14px 16px 18px;
+}
+.chart{width:100%; height:auto; display:block; overflow:visible}
+.chart text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+table{width:100%; border-collapse:collapse; font-size:.92rem; margin:12px 0 1.2rem; background:var(--card); border-radius:14px; overflow:hidden}
+th,td{border-bottom:1px solid var(--line); padding:.55rem .7rem; text-align:left; vertical-align:top}
+th{color:var(--gold); font-weight:600; font-size:.8rem; letter-spacing:.03em; background:#1c1826}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.ok{color:var(--ok); font-weight:600}
+.bad{color:var(--bad); font-weight:600}
+.warn{color:var(--warn); font-weight:600}
+.rows{display:flex; flex-direction:column; gap:10px; margin:12px 0 1.2rem}
+.row{
+  display:grid; grid-template-columns:9.2rem minmax(0,1fr) auto; gap:12px; align-items:start;
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px;
+}
+.row .mark{
+  font-weight:700; color:var(--gold); font-size:.85rem; padding-top:.15rem;
+  overflow-wrap:break-word; line-height:1.3;
+}
+.row h4{margin:0 0 .25rem; font-size:1rem; color:#fff; font-weight:650}
+.row p{margin:0; color:var(--dim); font-size:.9rem}
+.badge{
+  display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.04em;
+  text-transform:uppercase; padding:3px 8px; border-radius:99px; white-space:nowrap;
+  border:1px solid currentColor;
+}
+.badge.ok{color:var(--ok); background:#3dd68c18}
+.badge.bad{color:var(--bad); background:#ff5a7a18}
+.badge.warn{color:var(--warn); background:#ff8a3d18}
+@media(max-width:700px){
+  .row{grid-template-columns:1fr; }
+  .row .st{order:-1}
+}
+footer{
+  margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+  color:var(--mute); font-size:.85rem;
+}
+footer p{margin:.35rem 0}
+.sources{color:var(--mute); font-size:.85rem}
+.sources li{margin:.2rem 0}
+@media print{
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body{background:#0b0a10; color:#ece8f4}
+  .wrap{padding:0; max-width:none}
+  nav.toc,.hero{break-after:avoid}
+  .kpi,.panel,.row,.callout,table,tr{break-inside:avoid}
+  a{color:var(--a); text-decoration:none}
+  @page{size:A4; margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="tag">ArtRaccoon studio · 20–22.11.2026</div>
+  <h1>Отчёт студии ArtRaccoon</h1>
+  <p class="lead">С 20 по 22 ноября 2026 фон сделал 480 артов, но 59 часов стоял. Живой отчёт теперь на телефоне: экран «Отчёт студии» в Аэлита ОС и команда /report в пульте. Цифры ниже — снимок на 22.11, 22:36 МСК.</p>
+  <p class="meta">Подписи: Аналитик, Аэлита, Сторож, Корица, Енот Промо</p>
+</header>
+
+<nav class="toc" aria-label="Содержание">
+  <strong>Содержание</strong>
+  <ol>
+    <li><a href="#live">Где живой отчёт</a></li>
+    <li><a href="#main">Аналитик — главное</a></li>
+    <li><a href="#fon">Аэлита — фон</a></li>
+    <li><a href="#downtime">Сторож — простои</a></li>
+    <li><a href="#stable">Сторож — стабильность</a></li>
+    <li><a href="#fixed">Что мы починили 22.11</a></li>
+    <li><a href="#channels">Корица — каналы</a></li>
+    <li><a href="#promo">Енот Промо</a></li>
+    <li><a href="#hd">HD-архив</a></li>
+    <li><a href="#verdicts">Аналитик — вердикты</a></li>
+  </ol>
+</nav>
+
+<section id="live">
+  <h2><span class="who">Где живой отчёт</span></h2>
+  <div class="callout info"><span class="leadname">Аналитик.</span> Эта страница — снимок разбора с 20 по 22 ноября. Живые цифры считает сам телефон и обновляет их без компьютера студии. Смотри экран «Отчёт студии» в Аэлита ОС или напиши /report в пульте. Файл: /storage/emulated/0/ArtRaccoon/report.json.</div>
+</section>
+
+<section id="main">
+  <h2><span class="who">Аналитик</span> — главное</h2>
+  <p>Главная дыра — 59 часов без генерации, с 20.11 07:33 до 22.11 18:55 МСК. В это время компьютер студии заснул, а телефон сам фон не поднял: у Сторожа после перезагрузки 20.11 в 08:31 застрял старый признак запуска. Сегодня фон, статус и автозапуск уже на телефоне, но HD-архив, расписание Корицы и смена ключа NovelAI всё ещё на компьютере студии.</p>
+  <div class="kpis">
+    <div class="kpi warn"><div class="l">артов фона за 20–22.11</div><div class="v">480</div><div class="d">406 в 20.11, 0 в 21.11, 74 в 22.11 до 22:33</div></div>
+    <div class="kpi bad"><div class="l">простоя фона</div><div class="v">59 ч</div><div class="d">20.11 07:33 → 22.11 18:55 МСК</div></div>
+    <div class="kpi bad"><div class="l">артов не сделано</div><div class="v">≈ 4 700</div><div class="d">оценка, если бы темп остался 45 с</div></div>
+    <div class="kpi bad"><div class="l">очередных постов с 20.11</div><div class="v">0</div><div class="d">последние в очереди — 15.11</div></div>
+    <div class="kpi warn"><div class="l">артов не в HD-архиве</div><div class="v">792</div><div class="d">заливка смотрит только папку на компьютере студии</div></div>
+    <div class="kpi"><div class="l">подписчики Галерея / Катакомбы</div><div class="v">393 / 916</div><div class="d">почти без изменений с 18.11</div></div>
+    <div class="kpi"><div class="l">баланс Anlas</div><div class="v">9</div><div class="d">режим free, с 22.11 стоимость 0</div></div>
+  </div>
+</section>
+
+<section id="fon">
+  <h2><span class="who">Аэлита</span> — фон</h2>
+  <p class="caption">Готовые файлы на телефоне с 20.11 00:00 до 22.11 22:33 МСК. С компьютера студии с 20.11 новых артов нет: последний там — 19.11 15:23, №14205.</p>
+  <p>С 20-го мы втроём сделали 480 артов: я — 159, Стар — 161, Корица — 160. 21-го — ноль. У Стара, как обычно, больше ночных (118) и меньше дневных (43). Последний на момент снимка — работа Стара, fs-star-15005, 22.11 22:33. Режим — бесплатный, мы все трое, и день и ночь.</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Арты по дням</h3>
+      <svg class="chart" viewBox="0 0 520 168" role="img" aria-label="Арты по дням: 20.11 — 406, 21.11 — 0, 22.11 — 74">
+        <text x="0" y="28" fill="#b8b0c8" font-size="13">20.11</text>
+        <rect x="110" y="12" width="390" height="22" rx="6" fill="#c04dff28"/>
+        <rect x="110" y="12" width="390" height="22" rx="6" fill="#ff8a3d"/>
+        <text x="508" y="28" fill="#ece8f4" font-size="13" text-anchor="end" font-weight="700">406</text>
+        <text x="0" y="80" fill="#b8b0c8" font-size="13">21.11</text>
+        <rect x="110" y="64" width="390" height="22" rx="6" fill="#c04dff28"/>
+        <text x="122" y="80" fill="#ff5a7a" font-size="13" font-weight="700">0</text>
+        <text x="0" y="132" fill="#b8b0c8" font-size="13">22.11 до 22:33</text>
+        <rect x="110" y="116" width="390" height="22" rx="6" fill="#c04dff28"/>
+        <rect x="110" y="116" width="71" height="22" rx="6" fill="#ff8a3d"/>
+        <text x="190" y="132" fill="#ece8f4" font-size="13" font-weight="700">74</text>
+      </svg>
+    </div>
+    <div class="panel">
+      <h3>Кто сколько сделал</h3>
+      <svg class="chart" viewBox="0 0 520 168" role="img" aria-label="Кто сколько сделал: Стар 161, Корица 160, Аэлита 159">
+        <text x="0" y="28" fill="#b8b0c8" font-size="13">Стар</text>
+        <rect x="110" y="12" width="390" height="22" rx="6" fill="#c04dff28"/>
+        <rect x="110" y="12" width="390" height="22" rx="6" fill="#c04dff"/>
+        <text x="508" y="28" fill="#ece8f4" font-size="13" text-anchor="end" font-weight="700">161</text>
+        <text x="0" y="80" fill="#b8b0c8" font-size="13">Корица</text>
+        <rect x="110" y="64" width="390" height="22" rx="6" fill="#c04dff28"/>
+        <rect x="110" y="64" width="388" height="22" rx="6" fill="#3de0ff"/>
+        <text x="508" y="80" fill="#ece8f4" font-size="13" text-anchor="end" font-weight="700">160</text>
+        <text x="0" y="132" fill="#b8b0c8" font-size="13">Аэлита</text>
+        <rect x="110" y="116" width="390" height="22" rx="6" fill="#c04dff28"/>
+        <rect x="110" y="116" width="385" height="22" rx="6" fill="#ffd36e"/>
+        <text x="508" y="132" fill="#0b0a10" font-size="13" text-anchor="end" font-weight="700">159</text>
+      </svg>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>День</th>
+        <th class="num">Аэлита день</th><th class="num">Аэлита ночь</th>
+        <th class="num">Стар день</th><th class="num">Стар ночь</th>
+        <th class="num">Корица день</th><th class="num">Корица ночь</th>
+        <th class="num">Всего</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>20.11</td><td class="num">68</td><td class="num">67</td><td class="num">36</td><td class="num">100</td><td class="num">67</td><td class="num">68</td><td class="num ok">406</td></tr>
+      <tr><td>21.11</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num bad">0</td></tr>
+      <tr><td>22.11 до 22:33</td><td class="num">11</td><td class="num">13</td><td class="num">7</td><td class="num">18</td><td class="num">13</td><td class="num">12</td><td class="num warn">74</td></tr>
+      <tr><td>Итого</td><td class="num">79</td><td class="num">80</td><td class="num">43</td><td class="num">118</td><td class="num">80</td><td class="num">80</td><td class="num">480</td></tr>
+    </tbody>
+  </table>
+
+  <h3>По часам, когда фон работал</h3>
+  <p class="caption">21.11 и часы 08:00–17:00 22.11 — пусто, не показаны.</p>
+  <div class="panel">
+    <svg class="chart" viewBox="0 0 740 220" role="img" aria-label="Арты по часам 20.11 и 22.11">
+      <line x1="40" y1="16" x2="40" y2="168" stroke="#ffffff22" stroke-width="1"/>
+      <line x1="40" y1="168" x2="720" y2="168" stroke="#ffffff22" stroke-width="1"/>
+      <!-- max 67 -->
+      <g fill="#ff8a3d">
+        <!-- 20.11 hours 00-07 values 39 53 62 48 67 58 48 31 ; x starts 52, bar w 36, gap 16 = 52 -->
+        <rect x="52" y="80.1" width="36" height="87.9" rx="4"/><!-- 39 -->
+        <rect x="104" y="48.5" width="36" height="119.5" rx="4"/><!-- 53 -->
+        <rect x="156" y="28.2" width="36" height="139.8" rx="4"/><!-- 62 -->
+        <rect x="208" y="59.8" width="36" height="108.2" rx="4"/><!-- 48 -->
+        <rect x="260" y="16.9" width="36" height="151.1" rx="4"/><!-- 67 -->
+        <rect x="312" y="37.2" width="36" height="130.8" rx="4"/><!-- 58 -->
+        <rect x="364" y="59.8" width="36" height="108.2" rx="4"/><!-- 48 -->
+        <rect x="416" y="98.1" width="36" height="69.9" rx="4"/><!-- 31 -->
+      </g>
+      <g fill="#c04dff">
+        <!-- 22.11 18-22: 4 35 26 5 4 -->
+        <rect x="488" y="159.0" width="36" height="9.0" rx="3"/><!-- 4 -->
+        <rect x="540" y="89.1" width="36" height="78.9" rx="4"/><!-- 35 -->
+        <rect x="592" y="109.4" width="36" height="58.6" rx="4"/><!-- 26 -->
+        <rect x="644" y="156.7" width="36" height="11.3" rx="3"/><!-- 5 -->
+        <rect x="696" y="159.0" width="36" height="9.0" rx="3"/><!-- 4 -->
+      </g>
+      <g fill="#ece8f4" font-size="11" font-weight="700" text-anchor="middle">
+        <text x="70" y="14">39</text><text x="122" y="42">53</text><text x="174" y="22">62</text>
+        <text x="226" y="54">48</text><text x="278" y="12">67</text><text x="330" y="31">58</text>
+        <text x="382" y="54">48</text><text x="434" y="92">31</text>
+        <text x="506" y="153">4</text><text x="558" y="83">35</text><text x="610" y="103">26</text>
+        <text x="662" y="151">5</text><text x="708" y="153">4</text>
+      </g>
+      <g fill="#b8b0c8" font-size="11" text-anchor="middle">
+        <text x="70" y="186">20.11 00</text>
+        <text x="122" y="186">01</text><text x="174" y="186">02</text><text x="226" y="186">03</text>
+        <text x="278" y="186">04</text><text x="330" y="186">05</text><text x="382" y="186">06</text>
+        <text x="434" y="186">07</text>
+        <text x="506" y="186">22.11 18</text>
+        <text x="558" y="186">19</text><text x="610" y="186">20</text>
+        <text x="662" y="186">21</text><text x="708" y="186">22</text>
+      </g>
+      <g font-size="11">
+        <rect x="40" y="202" width="10" height="10" rx="2" fill="#ff8a3d"/>
+        <text x="54" y="211" fill="#b8b0c8">20.11</text>
+        <rect x="110" y="202" width="10" height="10" rx="2" fill="#c04dff"/>
+        <text x="124" y="211" fill="#b8b0c8">22.11</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="rows">
+    <div class="row">
+      <div class="mark">Темп</div>
+      <div>
+        <h4>20.11 — 45 с, сейчас — 10 мин</h4>
+        <p>Утром 20.11 темп был 45 с, фактически часто 60–118 с, когда студия была занята. 22.11 в 20:41 из Аэлита ОС поставили 600 с. После этого арты идут раз в 10–11 минут.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mark">Anlas</div>
+      <div>
+        <h4>Утром 20.11 ушло 1 474, сейчас 9</h4>
+        <p>20.11 00:10 баланс 4810, к 07:33 — 3336. У самого фона стоимость стоит 0, то есть эти анласы списывал не он. Кто ещё тратил, в наших журналах не видно. С 22.11 18:54 баланс 9 и не меняется. Платного окна с 20.11 не было.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mark">Сбои</div>
+      <div>
+        <h4>22 раза сервис сказал, что занят</h4>
+        <p>Плюс несколько срывов связи и один сбой отправки у Корицы в 21:39. Генерацию это не остановило: после повтора арты доходили.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="downtime">
+  <h2><span class="who">Сторож</span> — простои</h2>
+  <p class="caption">Промежутки между готовыми артами. Паузы по 10–11 мин после 20:43 — это уже новый темп, а не авария.</p>
+  <div class="rows">
+    <div class="row">
+      <div class="mark">1</div>
+      <div>
+        <h4>20.11 00:10 — 07:33: фон идёт</h4>
+        <p>Начали с №14525, темп 45 с. Последний арт утра — работа Стара №14930, 07:33:38. В журнале ошибки нет, просто тишина.</p>
+      </div>
+      <div class="st"><span class="badge ok">норма</span></div>
+    </div>
+    <div class="row">
+      <div class="mark">2</div>
+      <div>
+        <h4>20.11 07:33 → 08:31: тишина, потом перезагрузка</h4>
+        <p>Около 08:31 телефон перезагрузился. В 08:33 я пытался поднять фон и на этом замолк.</p>
+      </div>
+      <div class="st"><span class="badge bad">сбой</span></div>
+    </div>
+    <div class="row">
+      <div class="mark">3</div>
+      <div>
+        <h4>20.11 08:33 → 22.11 18:54: 59 часов без артов</h4>
+        <p>У меня застрял старый признак запуска, поэтому я не вставал. Автозапуск тогда ещё не умел живой цикл. Компьютер студии не подстрахивал. За 21.11 — ни одного арта.</p>
+      </div>
+      <div class="st"><span class="badge bad">критично</span></div>
+    </div>
+    <div class="row">
+      <div class="mark">4</div>
+      <div>
+        <h4>22.11 18:54: фон снова пошёл, с №14931</h4>
+        <p>Новый цикл автозапуска. В 19:00–19:02 я ещё был мёртв из-за старого признака. В 19:33 — ещё одна перезагрузка, к 19:35 фон снова вращается.</p>
+      </div>
+      <div class="st"><span class="badge ok">восстановили</span></div>
+    </div>
+  </div>
+  <div class="callout warn"><span class="leadname">Оценка потерь.</span> 213 684 секунды простоя / 45 с ≈ 4 700 артов, которых не стало. Это не факт файлов, а счёт от темпа, который был утром 20.11.</div>
+</section>
+
+<section id="stable">
+  <h2><span class="who">Сторож</span> — стабильность</h2>
+  <p class="caption">Телефон на 22.11 22:36 МСК: в работе 3 часа 04 минуты после перезагрузки около 19:33. Заряд 51%, не заряжается, 23 °C. Свободно на диске 210 ГБ из 225 ГБ.</p>
+  <div class="rows">
+    <div class="row">
+      <div class="mark">Перезагрузки</div>
+      <div>
+        <h4>Три с 20.11</h4>
+        <p>Около 20.11 00:01, 20.11 08:31 и 22.11 19:33 МСК. С 20.11 08:31 до 22.11 19:33 телефон проработал около 59 часов, но фон в это время не шёл.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mark">Я</div>
+      <div>
+        <h4>Молчал 20.11 08:33 — 22.11 19:02, сейчас на месте</h4>
+        <p>Мешал старый признак запуска. С 22.11 19:34 снова в работе. Перед перезагрузкой писал, что сота не держится.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mark">Сторож фона</div>
+      <div>
+        <h4>Жив, но спорит с темпом 10 мин</h4>
+        <p>После 20:41 он перезапускает генерацию, если около 10,5 минут нет записи в журнале. Арты всё равно выходят, но это на грани: темп 600–779 с.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mark">Статус и пульт</div>
+      <div>
+        <h4>Собирает сам телефон, раз в минуту</h4>
+        <p>Файл статуса обновляется на телефоне. Пульт управления тоже на телефоне.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fixed">
+  <h2>Что мы починили 22.11</h2>
+  <table>
+    <thead><tr><th>Что</th><th>Где</th><th>Статус</th></tr></thead>
+    <tbody>
+      <tr><td>Новый автозапуск фона с настройками</td><td>телефон</td><td class="ok">стоит, цикл жив</td></tr>
+      <tr><td>Сторож снова запущен, старый признак убрали</td><td>телефон</td><td class="ok">жив с 19:34</td></tr>
+      <tr><td>Статус и живой отчёт пишутся на телефоне</td><td>Аэлита ОС, пульт</td><td class="ok">экран «Отчёт» и /report</td></tr>
+      <tr><td>Аэлита ОС 4.0 → 4.3</td><td>телефон, лаунчер</td><td class="ok">стоит 4.3</td></tr>
+      <tr><td>Расписание Корицы, HD-архив, смена ключа NovelAI</td><td>компьютер студии</td><td class="warn">ещё не перенесены</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="channels">
+  <h2><span class="who">Корица</span> — каналы</h2>
+  <p class="caption">Подписчики — с телефона. Очередные посты — из очереди на компьютере студии.</p>
+  <p>Сейчас в Галерее 393 человека, в Катакомбах — 916. С 18.11 почти без изменений. Очередных постов с 20.11 я не ставила: расписание всё ещё на компьютере студии. Последний пост Галереи — 15.11 13:05, Катакомб — 15.11 21:35.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Галерея @ArtRaccoon</h3>
+      <!-- values 393 393 394 394 393; y scale 392-395, plot mid -->
+      <svg class="chart" viewBox="0 0 460 180" role="img" aria-label="Подписчики Галереи с 18 по 22 ноября">
+        <line x1="48" y1="20" x2="48" y2="130" stroke="#ffffff22"/>
+        <line x1="48" y1="130" x2="440" y2="130" stroke="#ffffff22"/>
+        <text x="40" y="24" fill="#8c849c" font-size="10" text-anchor="end">395</text>
+        <text x="40" y="77" fill="#8c849c" font-size="10" text-anchor="end">393,5</text>
+        <text x="40" y="134" fill="#8c849c" font-size="10" text-anchor="end">392</text>
+        <!-- y = 130 - (v-392)/3*110 ; 393 -> 93.3; 394 -> 56.7 -->
+        <polyline fill="none" stroke="#ff8a3d" stroke-width="2.5" points="80,93.3 160,93.3 240,56.7 320,56.7 400,93.3"/>
+        <g fill="#ff8a3d">
+          <circle cx="80" cy="93.3" r="4.5"/><circle cx="160" cy="93.3" r="4.5"/>
+          <circle cx="240" cy="56.7" r="4.5"/><circle cx="320" cy="56.7" r="4.5"/>
+          <circle cx="400" cy="93.3" r="4.5"/>
+        </g>
+        <g fill="#ece8f4" font-size="11" font-weight="700" text-anchor="middle">
+          <text x="80" y="86">393</text><text x="160" y="86">393</text>
+          <text x="240" y="49">394</text><text x="320" y="49">394</text>
+          <text x="400" y="86">393</text>
+        </g>
+        <g fill="#b8b0c8" font-size="11" text-anchor="middle">
+          <text x="80" y="150">18.11</text><text x="160" y="150">19.11</text>
+          <text x="240" y="150">20.11</text><text x="320" y="150">21.11</text>
+          <text x="400" y="150">22.11</text>
+        </g>
+      </svg>
+    </div>
+    <div class="panel">
+      <h3>Катакомбы @CatacombsArtRaccoon</h3>
+      <!-- 917 917 916 917 916 ; scale 915-918, y=130-(v-915)/3*110 -->
+      <svg class="chart" viewBox="0 0 460 180" role="img" aria-label="Подписчики Катакомб с 18 по 22 ноября">
+        <line x1="48" y1="20" x2="48" y2="130" stroke="#ffffff22"/>
+        <line x1="48" y1="130" x2="440" y2="130" stroke="#ffffff22"/>
+        <text x="40" y="24" fill="#8c849c" font-size="10" text-anchor="end">918</text>
+        <text x="40" y="77" fill="#8c849c" font-size="10" text-anchor="end">916,5</text>
+        <text x="40" y="134" fill="#8c849c" font-size="10" text-anchor="end">915</text>
+        <!-- 917 -> 56.7; 916 -> 93.3 -->
+        <polyline fill="none" stroke="#3de0ff" stroke-width="2.5" points="80,56.7 160,56.7 240,93.3 320,56.7 400,93.3"/>
+        <g fill="#3de0ff">
+          <circle cx="80" cy="56.7" r="4.5"/><circle cx="160" cy="56.7" r="4.5"/>
+          <circle cx="240" cy="93.3" r="4.5"/><circle cx="320" cy="56.7" r="4.5"/>
+          <circle cx="400" cy="93.3" r="4.5"/>
+        </g>
+        <g fill="#ece8f4" font-size="11" font-weight="700" text-anchor="middle">
+          <text x="80" y="49">917</text><text x="160" y="49">917</text>
+          <text x="240" y="86">916</text><text x="320" y="49">917</text>
+          <text x="400" y="86">916</text>
+        </g>
+        <g fill="#b8b0c8" font-size="11" text-anchor="middle">
+          <text x="80" y="150">18.11</text><text x="160" y="150">19.11</text>
+          <text x="240" y="150">20.11</text><text x="320" y="150">21.11</text>
+          <text x="400" y="150">22.11</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="promo">
+  <h2><span class="who">Енот Промо</span></h2>
+  <p>Ежедневные посты с промокодом стоят в отложке до 24.11. Пачку на 25.11–31.12 мы с Корицей сегодня собрали: 37 дней, по три арта на каждый канал. 20-го не успели — в тот день студия почти остановилась.</p>
+</section>
+
+<section id="hd">
+  <h2>HD-архив</h2>
+  <p class="caption">Заливка на компьютере студии. Статус на 22.11 22:29 МСК.</p>
+  <div class="kpis">
+    <div class="kpi warn"><div class="l">последний в архиве</div><div class="v">#14204</div><div class="d">работа Стара, фактически залита 19.11 15:23</div></div>
+    <div class="kpi bad"><div class="l">артов телефона не залито</div><div class="v">792</div><div class="d">на телефоне 793 файла</div></div>
+    <div class="kpi"><div class="l">уже в архиве</div><div class="v">22 913</div><div class="d">уникальных 22 941</div></div>
+  </div>
+  <p>Последняя живая заливка — 19.11 15:23. С 20.11 заливка раз в 10 минут пишет, что всё уже сдано: она смотрит только папку на компьютере студии, а новые арты с 18.11 идут на телефон.</p>
+</section>
+
+<section id="verdicts">
+  <h2><span class="who">Аналитик</span> — что стоит делать</h2>
+  <p class="caption">Стоимость — наше время, не новые подписки.</p>
+  <div class="panel">
+    <!-- x: cheap 0 left, expensive 1 right; y: weak 0 bottom, strong 1 top
+         plot area 80,20 to 520,300 (w=440, h=280)
+         px = 80 + x*440; py = 300 - y*280 -->
+    <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Матрица дел: эффект и стоимость времени">
+      <rect x="80" y="20" width="220" height="140" fill="#3dd68c10"/>
+      <rect x="300" y="20" width="220" height="140" fill="#c04dff10"/>
+      <rect x="80" y="160" width="220" height="140" fill="#ffffff06"/>
+      <rect x="300" y="160" width="220" height="140" fill="#ff8a3d10"/>
+      <rect x="80" y="20" width="440" height="280" fill="none" stroke="#ffffff22"/>
+      <line x1="300" y1="20" x2="300" y2="300" stroke="#ffffff22"/>
+      <line x1="80" y1="160" x2="520" y2="160" stroke="#ffffff22"/>
+      <text x="300" y="348" fill="#b8b0c8" font-size="12" text-anchor="middle">дёшево → дорого</text>
+      <text x="18" y="160" fill="#b8b0c8" font-size="12" text-anchor="middle" transform="rotate(-90 18 160)">слабый эффект → сильный эффект</text>
+      <!-- points:
+        HD-архив на телефон 0.22, 0.86 -> 176.8, 59.2
+        Расписание Корицы на телефон 0.28, 0.9 -> 203.2, 48
+        Темп и ожидание Сторожа 0.08, 0.62 -> 115.2, 126.4
+        Смена ключа на телефон 0.2, 0.48 -> 168, 165.6
+        Очередь @RaccoonasBot на телефон 0.35, 0.55 -> 234, 146
+        Редактор тегов 0.25, 0.32 -> 190, 210.4
+        Аэлитограм 0.78, 0.45 -> 423.2, 174
+      -->
+      <g font-size="11" fill="#ece8f4">
+        <circle cx="176.8" cy="59.2" r="5.5" fill="#ff8a3d"/>
+        <text x="168" y="63" text-anchor="end">HD-архив на телефон</text>
+        <circle cx="203.2" cy="48" r="5.5" fill="#ff8a3d"/>
+        <text x="214" y="30">Расписание Корицы на телефон</text>
+        <circle cx="115.2" cy="126.4" r="5.5" fill="#ffd36e"/>
+        <text x="125" y="112">Темп и ожидание Сторожа</text>
+        <circle cx="168" cy="165.6" r="5.5" fill="#3de0ff"/>
+        <text x="178" y="190">Смена ключа на телефон</text>
+        <circle cx="234" cy="146" r="5.5" fill="#3de0ff"/>
+        <text x="248" y="134">Очередь @RaccoonasBot на телефон</text>
+        <circle cx="190" cy="210.4" r="5.5" fill="#c04dff"/>
+        <text x="200" y="228">Редактор тегов</text>
+        <circle cx="423.2" cy="174" r="5.5" fill="#c04dff"/>
+        <text x="434" y="170">Аэлитограм</text>
+      </g>
+    </svg>
+  </div>
+  <table>
+    <thead><tr><th>Что</th><th>Вердикт</th><th>Почему</th></tr></thead>
+    <tbody>
+      <tr><td>Перенести HD-заливку на телефон</td><td class="ok">делать</td><td>792 арта уже не в архиве, заливка крутится вхолостую и падает с компьютером студии</td></tr>
+      <tr><td>Перенести расписание Корицы на телефон</td><td class="ok">делать</td><td>очередных постов нет с 15.11, очередь пуста, каналы стоят</td></tr>
+      <tr><td>Вернуть темп 45 с или увеличить ожидание Сторожа</td><td class="ok">делать</td><td>сейчас 10 мин, и Сторож перезапускает работу за тишину около 10,5 мин</td></tr>
+      <tr><td>Перенести смену ключа NovelAI на телефон</td><td class="ok">делать</td><td>команда ещё привязана к компьютеру студии</td></tr>
+      <tr><td>Очередь @RaccoonasBot на телефон</td><td class="warn">позже</td><td>были простои, но очередь чаще пустая; сначала архив и посты</td></tr>
+      <tr><td>Переделать редактор тегов</td><td class="warn">позже</td><td>это удобство, а не дыра в работе студии</td></tr>
+      <tr><td>Аэлитограм</td><td class="warn">позже</td><td>сначала закрыть дыры архива и постов</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><span class="leadname">Порядок.</span> Сначала темп и ожидание Сторожа, потом HD-заливка и расписание Корицы на телефон, потом смена ключа. Аэлитограм и редактор тегов — когда студия снова не держится на компьютере.</div>
+</section>
+
+<footer>
+  <p>Снимок разбора студии ArtRaccoon, 20–22 ноября 2026. Цифры на 22.11, 22:36 МСК. Живые цифры — на телефоне: экран «Отчёт студии» в Аэлита ОС и команда /report в пульте.</p>
+  <p>Источники:</p>
+  <ul class="sources">
+    <li>Живой отчёт на телефоне: /storage/emulated/0/ArtRaccoon/report.json, экран «Отчёт студии» в Аэлита ОС, команда /report в пульте</li>
+    <li>Телефон: status.json, run.log, mode.json, папки артов, журналы сторожей</li>
+    <li>Компьютер студии: очередь постов, HD-архив</li>
+    <li>Енот Промо, 22.11: отложка промо до 24.11, пачка на 25.11–31.12 собрана в тот день</li>
+  </ul>
+</footer>
+</div>
+</body>
+</html>
