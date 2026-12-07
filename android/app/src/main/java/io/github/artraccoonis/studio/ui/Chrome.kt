@@ -118,7 +118,7 @@ fun StatusBar(bot: BotViewModel, onMenu: () -> Unit, onWallet: () -> Unit, showM
             Spacer(Modifier.width(10.dp))
             Text(
                 stringResource(R.string.app_name),
-                style = MaterialTheme.typography.titleLarge.withBrush(brush),
+                style = MaterialTheme.typography.titleLarge.withBrush(siteBrush(MaterialTheme.colorScheme.primary)),
                 fontWeight = FontWeight.Black,
                 modifier = Modifier.weight(1f),
             )
@@ -208,7 +208,7 @@ private val menuTabs = listOf(
 )
 
 @Composable
-fun MenuPanel(bot: BotViewModel, open: Boolean, tab: Int, onTab: (Int) -> Unit, onWallet: () -> Unit, onClose: () -> Unit) {
+fun MenuPanel(bot: BotViewModel, arts: List<io.github.artraccoonis.studio.data.Art>, open: Boolean, tab: Int, onTab: (Int) -> Unit, onWallet: () -> Unit, onClose: () -> Unit) {
     val mode by bot.mode.collectAsState()
     val me by bot.me.collectAsState()
     val name by bot.accountName.collectAsState()
@@ -216,12 +216,13 @@ fun MenuPanel(bot: BotViewModel, open: Boolean, tab: Int, onTab: (Int) -> Unit, 
     val brush = animatedBrush(6000)
     Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.navigationBars)) {
         // шапка с переливающимся фоном
-        Box(Modifier.fillMaxWidth().background(brush).graphicsLayer { alpha = 0.99f }) {
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0x33000000), Card))))
+        Box(Modifier.fillMaxWidth().background(brush)) {
+            DriftingMosaic(arts.take(8), Modifier.matchParentSize(), columns = 4, rows = 2, alpha = 0.45f)
+            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0x55000000), Card))))
             Column(Modifier.windowInsetsPadding(WindowInsets.statusBars).padding(20.dp)) {
                 ArtRaccoonLogo(Modifier.size(76.dp))
                 Spacer(Modifier.height(14.dp))
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black)
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium.withBrush(siteBrush(MaterialTheme.colorScheme.primary)), fontWeight = FontWeight.Black)
                 Text(stringResource(R.string.drawer_tagline), style = MaterialTheme.typography.bodyMedium, color = Color(0xFFE6E0F0))
                 if (mode == BotMode.READY) {
                     Spacer(Modifier.height(12.dp))
@@ -343,8 +344,8 @@ fun WalletPanel(bot: BotViewModel, open: Boolean, onClose: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(20.dp))
-                Button(onClick = { bot.packsOpen.value = true }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
-                    Icon(Icons.Default.Star, null, tint = Color(0xFF3A2500))
+                GlowButton(onClick = { bot.packsOpen.value = true }, accent = accent, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Default.Star, null)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.bot_buy), style = MaterialTheme.typography.titleMedium)
                 }
@@ -373,7 +374,7 @@ fun WalletPanel(bot: BotViewModel, open: Boolean, onClose: () -> Unit) {
 @Composable
 private fun WalletRow(icon: String, label: String, value: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(Card2), contentAlignment = Alignment.Center) { Text(icon, fontSize = 18.sp) }
+        Box(Modifier.size(36.dp).siteCard(RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Text(icon, fontSize = 18.sp) }
         Spacer(Modifier.width(12.dp))
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

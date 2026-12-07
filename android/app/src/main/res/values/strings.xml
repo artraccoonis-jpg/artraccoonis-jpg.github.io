@@ -185,4 +185,9 @@
     <string name="wallet_now">Сейчас рисуется</string>
     <string name="wallet_tg">Пока генерации идут через бота в Telegram — баланс виден там.</string>
     <string name="wallet_today">сегодня</string>
+    <string name="set_scale">Размер интерфейса</string>
+    <string name="scale_auto">Авто</string>
+    <string name="scale_small">Мельче</string>
+    <string name="scale_normal">Обычный</string>
+    <string name="scale_large">Крупнее</string>
 </resources>

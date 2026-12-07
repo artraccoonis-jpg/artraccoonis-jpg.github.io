@@ -87,7 +87,7 @@ fun ArtTile(art: Art, isFav: Boolean, onClick: () -> Unit, onFav: () -> Unit, mo
             .clip(RoundedCornerShape(18.dp))
             .clickable(interactionSource = src, indication = null, onClick = onClick),
     ) {
-        ArtThumb(art, Modifier.fillMaxWidth().aspectRatioSafe(art.ratio))
+        ArtThumb(art, Modifier.fillMaxWidth().aspectRatioSafe(art.ratio).graphicsLayer { val z = 1f + (1f - scale) * 1.25f; scaleX = z; scaleY = z })
         Box(
             Modifier
                 .matchParentSize()

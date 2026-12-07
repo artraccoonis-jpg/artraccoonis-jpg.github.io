@@ -26,6 +26,7 @@ class Prefs(private val context: Context) {
         val RELAY = stringPreferencesKey("relay_url")
         val TOKEN = stringPreferencesKey("bot_token")
         val BOTNAME = stringPreferencesKey("bot_name")
+        val UISCALE = intPreferencesKey("ui_scale")
     }
 
     val favorites: Flow<Set<String>> = context.store.data.map { it[K.FAV] ?: emptySet() }
@@ -36,6 +37,8 @@ class Prefs(private val context: Context) {
     val relayUrl: Flow<String> = context.store.data.map { it[K.RELAY] ?: "" }
     val botToken: Flow<String> = context.store.data.map { it[K.TOKEN] ?: "" }
     val botName: Flow<String> = context.store.data.map { it[K.BOTNAME] ?: "" }
+    val uiScale: Flow<Int> = context.store.data.map { it[K.UISCALE] ?: 0 }
+    suspend fun setUiScale(v: Int) = context.store.edit { it[K.UISCALE] = v }
 
     suspend fun setRelayUrl(v: String) = context.store.edit { it[K.RELAY] = v }
     suspend fun setBotToken(v: String) = context.store.edit { it[K.TOKEN] = v }

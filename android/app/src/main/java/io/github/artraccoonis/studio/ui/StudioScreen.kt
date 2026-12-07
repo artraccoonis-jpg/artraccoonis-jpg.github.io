@@ -75,6 +75,7 @@ fun StudioScreen(vm: MainViewModel, bottomPadding: PaddingValues) {
     val context = LocalContext.current
     val accent by vm.accent.collectAsState()
     val slide by vm.slideSeconds.collectAsState()
+    val uiScale by vm.uiScale.collectAsState()
     val notify by vm.notify.collectAsState()
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         vm.setNotify(granted)
@@ -136,7 +137,7 @@ fun StudioScreen(vm: MainViewModel, bottomPadding: PaddingValues) {
 
         item { SectionHeader("FAQ", stringResource(R.string.studio_faq), w) }
         item {
-            Column(w.clip(RoundedCornerShape(20.dp)).background(Card)) {
+            Column(w.siteCard(RoundedCornerShape(20.dp))) {
                 listOf(
                     R.string.faq_q1 to R.string.faq_a1, R.string.faq_q2 to R.string.faq_a2, R.string.faq_q3 to R.string.faq_a3,
                     R.string.faq_q4 to R.string.faq_a4, R.string.faq_q5 to R.string.faq_a5,
@@ -149,7 +150,7 @@ fun StudioScreen(vm: MainViewModel, bottomPadding: PaddingValues) {
 
         item { SectionHeader("app", stringResource(R.string.studio_settings), w) }
         item {
-            Column(w.clip(RoundedCornerShape(20.dp)).background(Card).padding(16.dp)) {
+            Column(w.siteCard(RoundedCornerShape(20.dp)).padding(16.dp)) {
                 Text(stringResource(R.string.set_accent), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -163,6 +164,23 @@ fun StudioScreen(vm: MainViewModel, bottomPadding: PaddingValues) {
                                 .clickable { vm.setAccent(i) },
                             contentAlignment = Alignment.Center,
                         ) { if (i == accent) Icon(Icons.Default.Check, null, tint = Color.Black) }
+                    }
+                }
+                Spacer(Modifier.height(18.dp))
+                Text(stringResource(R.string.set_scale), style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(R.string.scale_auto, R.string.scale_small, R.string.scale_normal, R.string.scale_large).forEachIndexed { i, l ->
+                        androidx.compose.material3.FilterChip(
+                            selected = uiScale == i, onClick = { vm.setUiScale(i) },
+                            label = { Text(stringResource(l), maxLines = 1) },
+                            shape = RoundedCornerShape(50), border = null,
+                            colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                                containerColor = io.github.artraccoonis.studio.ui.theme.Card2,
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                            ),
+                        )
                     }
                 }
                 Spacer(Modifier.height(18.dp))
@@ -224,7 +242,7 @@ private fun InfoCard(title: String, text: String, modifier: Modifier, onClick: (
 
 @Composable
 private fun LinkGroup(items: List<LinkItem>, open: (String) -> Unit, modifier: Modifier) {
-    Column(modifier.clip(RoundedCornerShape(20.dp)).background(Card)) {
+    Column(modifier.siteCard(RoundedCornerShape(20.dp))) {
         items.forEachIndexed { i, it ->
             if (i > 0) HorizontalDivider(color = Card2, modifier = Modifier.padding(start = 64.dp))
             Row(

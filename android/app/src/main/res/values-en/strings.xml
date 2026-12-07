@@ -173,4 +173,9 @@
     <string name="wallet_now">Drawing now</string>
     <string name="wallet_tg">For now generations go through the Telegram bot — your balance is there.</string>
     <string name="wallet_today">today</string>
+    <string name="set_scale">Interface size</string>
+    <string name="scale_auto">Auto</string>
+    <string name="scale_small">Smaller</string>
+    <string name="scale_normal">Normal</string>
+    <string name="scale_large">Larger</string>
 </resources>

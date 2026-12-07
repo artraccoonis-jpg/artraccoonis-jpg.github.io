@@ -211,14 +211,15 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
                     BotMode.TELEGRAM -> prompt.isNotBlank()
                     BotMode.LOADING -> false
                 }
-                Button(
+                GlowButton(
                     onClick = { if (mode == BotMode.LOGIN) vm.login() else vm.generate() },
+                    accent = MaterialTheme.colorScheme.primary,
                     enabled = enabled,
+                    busy = sending || current?.active == true,
                     modifier = Modifier.fillMaxWidth().height(58.dp),
-                    shape = RoundedCornerShape(18.dp),
                 ) {
                     if (sending || mode == BotMode.LOADING) {
-                        CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+                        CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = Color(0xFF120E18))
                     } else {
                         Icon(if (mode == BotMode.TELEGRAM) Icons.AutoMirrored.Filled.Send else Icons.Default.AutoAwesome, null)
                         Spacer(Modifier.width(10.dp))
@@ -273,7 +274,7 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
                 Row(W, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { a ->
                         LaunchedEffect(a.j) { vm.loadImage(a.j) }
-                        BotArtTile(images[a.j], Modifier.weight(1f)) { openArt = a }
+                        BotArtTile(images[a.j], Modifier.weight(1f).reveal()) { openArt = a }
                     }
                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -318,7 +319,7 @@ private fun Header(me: Me?, name: String, onLogout: () -> Unit) {
             ArtRaccoonLogo(Modifier.size(58.dp))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.bot_title), style = MaterialTheme.typography.titleLarge.merge(TextStyle(brush = accentBrush(accent))))
+                Text(stringResource(R.string.bot_title), style = MaterialTheme.typography.titleLarge.merge(TextStyle(brush = siteBrush(accent))))
                 Text(stringResource(R.string.bot_tagline), style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD8D2E4))
             }
         }
@@ -356,7 +357,7 @@ private fun Header(me: Me?, name: String, onLogout: () -> Unit) {
 
 @Composable
 private fun LoginCard(linking: Boolean, onLogin: () -> Unit, onCancel: () -> Unit) {
-    Column(W.clip(RoundedCornerShape(22.dp)).background(Card).padding(18.dp).animateContentSize()) {
+    Column(W.siteCard(RoundedCornerShape(22.dp)).padding(18.dp).animateContentSize()) {
         Text("✈️ " + stringResource(R.string.bot_login_title), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(6.dp))
         MutedText(stringResource(R.string.bot_login_text))
@@ -437,7 +438,7 @@ private fun Pill(text: String) {
 @Composable
 private fun CurrentCard(c: CurrentGen, onCancel: () -> Unit, onClose: () -> Unit, onMessage: (Int) -> Unit, onOpen: (File) -> Unit) {
     val pulse by rememberInfiniteTransition(label = "p").animateFloat(0.35f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "a")
-    Column(W.clip(RoundedCornerShape(22.dp)).background(Card).padding(14.dp).animateContentSize()) {
+    Column(W.siteCard(RoundedCornerShape(22.dp)).padding(14.dp).animateContentSize()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(c.prompt, style = MaterialTheme.typography.bodyMedium, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             if (!c.active) IconButton(onClick = onClose) { Icon(Icons.Default.Close, null, tint = Muted) }
@@ -526,7 +527,7 @@ private fun ArtFileActions(file: File, name: String, onMessage: (Int) -> Unit) {
 @Composable
 private fun BotArtTile(file: File?, modifier: Modifier, onClick: () -> Unit) {
     val pulse by rememberInfiniteTransition(label = "t").animateFloat(0.4f, 0.9f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "a")
-    Box(modifier.aspectRatio(0.7f).clip(RoundedCornerShape(14.dp)).background(Card).clickable(onClick = onClick)) {
+    Box(modifier.aspectRatio(0.7f).siteCard(RoundedCornerShape(14.dp)).clickable(onClick = onClick)) {
         if (file != null) AsyncImage(file, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         else Box(Modifier.fillMaxSize().background(Card2.copy(alpha = pulse)))
     }
@@ -628,7 +629,7 @@ private fun fmtStars(v: Double) = if (v % 1.0 == 0.0) v.toLong().toString() else
 
 @Composable
 private fun HistoryRow(item: GenItem, onRepeat: () -> Unit, modifier: Modifier) {
-    Row(modifier.clip(RoundedCornerShape(16.dp)).background(Card).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.siteCard(RoundedCornerShape(16.dp)).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Card2), contentAlignment = Alignment.Center) { Text("✈️", fontSize = 22.sp) }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {

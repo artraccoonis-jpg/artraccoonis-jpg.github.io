@@ -30,6 +30,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val favorites = app.prefs.favorites.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
     val accent = app.prefs.accent.stateIn(viewModelScope, SharingStarted.Eagerly, 0)
     val slideSeconds = app.prefs.slideSeconds.stateIn(viewModelScope, SharingStarted.Eagerly, 4)
+    val uiScale = app.prefs.uiScale.stateIn(viewModelScope, SharingStarted.Eagerly, 0)
     val notify = app.prefs.notify.stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     val category = MutableStateFlow<Category?>(null)
@@ -100,6 +101,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun closeViewer() { viewer.value = null }
     fun setAccent(i: Int) = viewModelScope.launch { app.prefs.setAccent(i) }
+    fun setUiScale(i: Int) = viewModelScope.launch { app.prefs.setUiScale(i) }
     fun setSlideSeconds(s: Int) = viewModelScope.launch { app.prefs.setSlideSeconds(s) }
     fun setNotify(on: Boolean) = viewModelScope.launch { app.prefs.setNotify(on) }
     fun consumeEvent() { events.value = null }

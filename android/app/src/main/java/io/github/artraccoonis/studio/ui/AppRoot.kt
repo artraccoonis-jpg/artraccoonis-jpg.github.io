@@ -8,6 +8,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.size
@@ -92,6 +93,13 @@ private val tabs = listOf(
 
 @Composable
 fun AppRoot(vm: MainViewModel, bot: BotViewModel = viewModel()) {
+    val uiScale by vm.uiScale.collectAsState()
+    ScaledUi(uiScale) { AppRootContent(vm, bot) }
+}
+
+@Composable
+private fun AppRootContent(vm: MainViewModel, bot: BotViewModel) {
+    val allArts by vm.arts.collectAsState()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val viewer by vm.viewer.collectAsState()
     val favorites by vm.favorites.collectAsState()
@@ -155,7 +163,8 @@ fun AppRoot(vm: MainViewModel, bot: BotViewModel = viewModel()) {
         Box(Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()).consumeWindowInsets(WindowInsets.statusBars)) { content(pad) }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().background(Bg)) {
+        Sparkles(Modifier.fillMaxSize())
         // правая панель — баланс (трюк с направлением письма, чтобы выезжала справа)
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             ModalNavigationDrawer(
@@ -182,7 +191,7 @@ fun AppRoot(vm: MainViewModel, bot: BotViewModel = viewModel()) {
                             ModalDrawerSheet(drawerContainerColor = Card, drawerShape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp), modifier = Modifier.width(310.dp)) {
                                 if (menu.targetValue == DrawerValue.Open || menu.currentValue == DrawerValue.Open) {
                                     MenuPanel(
-                                        bot, menu.targetValue == DrawerValue.Open, tab,
+                                        bot, allArts, menu.targetValue == DrawerValue.Open, tab,
                                         onTab = { select(it); scope.launch { menu.close() } },
                                         onWallet = openWallet,
                                         onClose = { scope.launch { menu.close() } },
@@ -193,7 +202,8 @@ fun AppRoot(vm: MainViewModel, bot: BotViewModel = viewModel()) {
                     ) {
                         if (wide) {
                             Scaffold(
-                                containerColor = Bg,
+                                containerColor = Color.Transparent,
+                contentColor = io.github.artraccoonis.studio.ui.theme.Txt,
                                 contentWindowInsets = WindowInsets(0),
                                 snackbarHost = { SnackbarHost(snackbar) },
                             ) { _ ->
@@ -217,7 +227,8 @@ fun AppRoot(vm: MainViewModel, bot: BotViewModel = viewModel()) {
                             }
                         } else {
                             Scaffold(
-                                containerColor = Bg,
+                                containerColor = Color.Transparent,
+                contentColor = io.github.artraccoonis.studio.ui.theme.Txt,
                                 contentWindowInsets = WindowInsets(0),
                                 snackbarHost = { SnackbarHost(snackbar) },
                                 topBar = { StatusBar(bot, onMenu = openMenu, onWallet = openWallet) },

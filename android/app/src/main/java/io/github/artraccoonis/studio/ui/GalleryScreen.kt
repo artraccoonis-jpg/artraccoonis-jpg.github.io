@@ -96,7 +96,7 @@ fun GalleryScreen(vm: MainViewModel, gridState: LazyStaggeredGridState, bottomPa
             }
             if (offline) item(span = StaggeredGridItemSpan.FullLine, key = "offline") {
                 Row(
-                    Modifier.clip(RoundedCornerShape(12.dp)).background(Card).padding(horizontal = 14.dp, vertical = 10.dp),
+                    Modifier.siteCard(RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Default.CloudOff, null, tint = Muted, modifier = Modifier.size(18.dp))
@@ -106,7 +106,7 @@ fun GalleryScreen(vm: MainViewModel, gridState: LazyStaggeredGridState, bottomPa
             }
             aod?.let { a ->
                 item(span = StaggeredGridItemSpan.FullLine, key = "aod") {
-                    ArtOfDayCard(a, onOpen = { vm.open(all, a) }, onPost = { ArtActions.openUrl(context, a.u) })
+                    ArtOfDayCard(a, Modifier.reveal(120), onOpen = { vm.open(all, a) }, onPost = { ArtActions.openUrl(context, a.u) })
                 }
             }
             item(span = StaggeredGridItemSpan.FullLine, key = "filters") {
@@ -117,7 +117,7 @@ fun GalleryScreen(vm: MainViewModel, gridState: LazyStaggeredGridState, bottomPa
                     a, a.f in fav,
                     onClick = { vm.open(arts, a) },
                     onFav = { vm.toggleFavorite(a) },
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier.animateItem().reveal(),
                 )
             }
             if (arts.isEmpty()) item(span = StaggeredGridItemSpan.FullLine, key = "empty") {
@@ -133,33 +133,19 @@ fun GalleryScreen(vm: MainViewModel, gridState: LazyStaggeredGridState, bottomPa
 private fun Hero(arts: List<Art>, onRandom: () -> Unit, onSlideshow: () -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
     Box(Modifier.fillMaxWidth().padding(horizontal = 0.dp)) {
-        // Коллаж из свежих артов на фоне
-        Row(
-            Modifier.matchParentSize().padding(top = 0.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            arts.take(3).forEachIndexed { i, a ->
-                ArtThumb(
-                    a,
-                    Modifier
-                        .weight(1f)
-                        .fillMaxSize()
-                        .graphicsLayer { alpha = 0.5f; translationY = if (i == 1) -30f else 0f }
-                        .clip(RoundedCornerShape(bottomStart = 22.dp, bottomEnd = 22.dp)),
-                )
-            }
-        }
+        // Плывущая мозаика из свежих артов — как фон шапки на сайте
+        DriftingMosaic(arts.take(12), Modifier.matchParentSize().padding(bottom = 12.dp), columns = 4, rows = 3, alpha = 0.5f)
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Bg.copy(alpha = 0.35f), 0.55f to Bg.copy(alpha = 0.75f), 1f to Bg)))
         Column(
             Modifier
                 .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(top = 64.dp, bottom = 18.dp, start = 4.dp, end = 4.dp),
+                .padding(top = 26.dp, bottom = 18.dp, start = 4.dp, end = 4.dp),
         ) {
             Text("🦝  " + stringResource(R.string.hero_kicker).uppercase(), style = MaterialTheme.typography.labelSmall, color = accent)
             Spacer(Modifier.height(6.dp))
             Text(
                 stringResource(R.string.hero_title),
-                style = MaterialTheme.typography.displaySmall.merge(TextStyle(brush = accentBrush(accent))),
+                style = MaterialTheme.typography.displaySmall.merge(TextStyle(brush = siteBrush(accent))),
             )
             Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.hero_text), style = MaterialTheme.typography.bodyLarge, color = Color(0xFFD8D2E4))
@@ -167,7 +153,7 @@ private fun Hero(arts: List<Art>, onRandom: () -> Unit, onSlideshow: () -> Unit)
             Text(stringResource(R.string.arts_count, arts.size), style = MaterialTheme.typography.labelLarge, color = Muted)
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(onClick = onSlideshow) {
+                GlowButton(onClick = onSlideshow, accent = accent, modifier = Modifier.height(48.dp)) {
                     Icon(Icons.Default.PlayArrow, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.slideshow))
@@ -183,9 +169,9 @@ private fun Hero(arts: List<Art>, onRandom: () -> Unit, onSlideshow: () -> Unit)
 }
 
 @Composable
-private fun ArtOfDayCard(art: Art, onOpen: () -> Unit, onPost: () -> Unit) {
+private fun ArtOfDayCard(art: Art, modifier: Modifier, onOpen: () -> Unit, onPost: () -> Unit) {
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
             .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f), Card, Card)))
