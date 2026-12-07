@@ -220,7 +220,7 @@ fun MenuPanel(bot: BotViewModel, arts: List<io.github.artraccoonis.studio.data.A
             DriftingMosaic(arts.take(8), Modifier.matchParentSize(), columns = 4, rows = 2, alpha = 0.45f)
             Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0x55000000), Card))))
             Column(Modifier.windowInsetsPadding(WindowInsets.statusBars).padding(20.dp)) {
-                ArtRaccoonLogo(Modifier.size(76.dp))
+                ArtRaccoonLogo(Modifier.size(140.dp).align(Alignment.CenterHorizontally), emblem = true)
                 Spacer(Modifier.height(14.dp))
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium.withBrush(siteBrush(MaterialTheme.colorScheme.primary)), fontWeight = FontWeight.Black)
                 Text(stringResource(R.string.drawer_tagline), style = MaterialTheme.typography.bodyMedium, color = Color(0xFFE6E0F0))

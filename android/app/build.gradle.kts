@@ -26,8 +26,8 @@ android {
         applicationId = "io.github.artraccoonis.studio"
         minSdk = 24
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.0"
         // Адрес сайта, откуда приложение берёт галерею.
         buildConfigField("String", "SITE_URL", "\"https://artraccoonis-jpg.github.io/\"")
         // Адрес HTTP-API арт-бота. Пусто — генерация уходит в бота @RaccoonasBot в Telegram.
