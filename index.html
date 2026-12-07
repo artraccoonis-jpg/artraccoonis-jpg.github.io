@@ -8,7 +8,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ArtRaccoon studio","url":"https://artraccoonis-jpg.github.io/","sameAs":["https://t.me/ArtRaccoon","https://t.me/teamArtRaccoon","https://boosty.to/artraccoon"]}</script>
 <style>
 :root{--bg:#0b0a10;--a:#ff8a3d;--a2:#c04dff;--a3:#3de0ff;--tx:#ece8f4;--card:#16131f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip;max-width:100%}body{overflow-x:clip;max-width:100%}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:var(--a)}::selection{background:var(--a2)}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;background:linear-gradient(90deg,var(--a),var(--a2),var(--a3))}
 nav{position:sticky;top:0;z-index:30;display:flex;gap:16px;align-items:center;padding:12px 5vw;background:rgba(11,10,16,.9);border-bottom:1px solid #ffffff12}
@@ -170,21 +170,6 @@ section h2.in .w:hover .ch{animation:wave .7s var(--ease) calc(var(--d) / 3)}
 section h2 small{font-variant-numeric:tabular-nums}
 /* huge background words */
 .bgw{position:absolute;top:-.12em;left:0;z-index:-1;white-space:nowrap;font-size:clamp(5em,17vw,15em);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.2px #ffffff10;letter-spacing:-.02em;pointer-events:none;user-select:none;will-change:transform}
-/* reel */
-#reel{max-width:none;padding:0;height:360vh}
-.reel-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:3vh}
-.reel-head{display:flex;align-items:flex-end;justify-content:space-between;padding:0 5vw}
-.reel-head h2{margin:0}.reel-hint{opacity:.55;font-size:.85em;letter-spacing:.2em;text-transform:uppercase;animation:hint 1.6s ease-in-out infinite}
-@keyframes hint{50%{transform:translateY(5px);opacity:.9}}
-.reel-track{display:flex;gap:4vw;padding:0 5vw;width:max-content;will-change:transform}
-.rc{margin:0;height:min(62vh,560px);aspect-ratio:.68;position:relative;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--card);box-shadow:0 30px 70px #000a;transform-style:preserve-3d;will-change:transform}
-.rc-im{position:absolute;inset:0;overflow:hidden}.rc-im img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.rc figcaption{position:absolute;inset:auto 0 0 0;padding:60px 18px 16px;background:linear-gradient(transparent,#000d);display:flex;align-items:flex-end;gap:12px}
-.rc figcaption b{font-size:3em;line-height:.8;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--a)}
-.rc figcaption span{font-weight:700}.rc figcaption i{display:block;font-style:normal;font-weight:400;opacity:.65;font-size:.85em}
-.rc:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--a),var(--a2),var(--a3),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6;pointer-events:none}.rc:hover:after{opacity:1;animation:spin 3.5s linear infinite}
-.reel-bar{margin:0 5vw;height:2px;background:#ffffff14;border-radius:2px}.reel-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--a2),var(--a3));box-shadow:0 0 12px var(--a2)}
-@media(max-width:800px){.rc{height:58vh}}
 /* gallery wipe reveal */
 .tile.rv:not(.in){clip-path:inset(100% 0 0 0 round 16px);opacity:1;transform:none}
 .tile.rv{transition:clip-path 1.1s var(--ease),transform .7s var(--ease),opacity .7s}
@@ -209,7 +194,7 @@ section h2 small{font-variant-numeric:tabular-nums}
 @media(pointer:coarse){#ring,#dot{display:none}}
 html.past .hero .bg img,html.past .orb,html.past .hero h1,html.past .hero h1:before,html.past .hero h1:after,html.past .scroll-cue:before{animation-play-state:paused}html.past .hero .bg,html.past .orb{visibility:hidden}
 
-@media(prefers-reduced-motion:reduce){section h2 .ch{opacity:1;transform:none}#dust,#ring,#dot,#intro{display:none!important}#reel{height:auto}.reel-pin{position:relative;height:auto;padding:60px 0}.reel-track{overflow-x:auto;width:auto}.tile.rv:not(.in){clip-path:none}.tile.rv:not(.in) img{transform:none}.card.rv:not(.in){transform:none}}
+@media(prefers-reduced-motion:reduce){section h2 .ch{opacity:1;transform:none}#dust,#ring,#dot,#intro{display:none!important}.tile.rv:not(.in){clip-path:none}.tile.rv:not(.in) img{transform:none}.card.rv:not(.in){transform:none}}
 </style></head><body>
 <script>try{if(!sessionStorage.getItem("arIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("arIntro","1")}}catch(e){}</script>
 <div id="intro" aria-hidden="true"><div class="cur t"></div><div class="cur b"></div><div class="ic"><div class="ic-coon">🦝</div><div class="ic-n">0</div><div class="ic-t">ArtRaccoon studio</div><div class="ic-bar"><i></i></div></div></div>
@@ -224,7 +209,6 @@ html.past .hero .bg img,html.past .orb,html.past .hero h1,html.past .hero h1:bef
 <section id="day"><h2><small>самый свежий</small>Арт дня</h2>
 <div class="aotd"><img id="dimg" alt="Арт дня"><div><h3 id="dt" style="font-size:1.6em;margin:0"></h3><p class="muted" id="dc"></p><div class="btns" style="justify-content:flex-start"><button class="btn" id="dopen">Открыть</button><a class="btn g" id="dpost" target="_blank" rel="noopener">Пост в Telegram</a></div></div></div></section>
 
-<section id="reel"><div class="reel-pin"><div class="reel-head"><h2><small>новое в канале</small>Свежие работы</h2><span class="reel-hint">листай ↓</span></div><div class="reel-track"><figure class="rc" data-f="g3416_00.jpg"><div class="rc-im"><img src="img/full/g3416_00.webp" width="547" height="800" alt="Арт 3416 · 1 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>01</b><span>Арт 3416 · 1<i>Новые</i></span></figcaption></figure><figure class="rc" data-f="g3416_01.jpg"><div class="rc-im"><img src="img/full/g3416_01.webp" width="547" height="800" alt="Арт 3416 · 2 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>02</b><span>Арт 3416 · 2<i>Новые</i></span></figcaption></figure><figure class="rc" data-f="g3416_02.jpg"><div class="rc-im"><img src="img/full/g3416_02.webp" width="547" height="800" alt="Арт 3416 · 3 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>03</b><span>Арт 3416 · 3<i>Новые</i></span></figcaption></figure><figure class="rc" data-f="g3415_00.jpg"><div class="rc-im"><img src="img/full/g3415_00.webp" width="547" height="800" alt="Арт 3415 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>04</b><span>Арт 3415<i>Новые</i></span></figcaption></figure><figure class="rc" data-f="g3412_00.jpg"><div class="rc-im"><img src="img/full/g3412_00.webp" width="547" height="800" alt="Арт 3412 · 1 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>05</b><span>Арт 3412 · 1<i>Новые</i></span></figcaption></figure><figure class="rc" data-f="g3412_01.jpg"><div class="rc-im"><img src="img/full/g3412_01.webp" width="800" height="547" alt="Арт 3412 · 2 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>06</b><span>Арт 3412 · 2<i>Новые</i></span></figcaption></figure><figure class="rc" data-f="g3412_02.jpg"><div class="rc-im"><img src="img/full/g3412_02.webp" width="547" height="800" alt="Арт 3412 · 3 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>07</b><span>Арт 3412 · 3<i>Новые</i></span></figcaption></figure><figure class="rc" data-f="g3411_00.jpg"><div class="rc-im"><img src="img/full/g3411_00.webp" width="547" height="800" alt="Арт 3411 — ArtRaccoon studio" loading="lazy" decoding="async"></div><figcaption><b>08</b><span>Арт 3411<i>Новые</i></span></figcaption></figure></div><div class="reel-bar"><i></i></div></div></section>
 
 <section id="gallery"><h2><small>76 артов</small>Галерея</h2><p class="muted">Только опубликованные работы из канала <a href="https://t.me/ArtRaccoon">@ArtRaccoon</a>. Нажми на арт — откроется в полном размере; можно скачать как обои, поделиться или запустить слайдшоу.</p>
 <div class="tools"><input id="q" type="search" placeholder="Поиск: неко, фэнтези, Хеллоуин, герой…" aria-label="Поиск"><button class="btn g" id="show">▶ Слайдшоу</button><button class="btn g" id="rnd2">🎲 Случайный</button></div>
@@ -436,20 +420,17 @@ const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 /* ---------- huge background words ---------- */
 const BGW={day:'ART OF THE DAY',gallery:'GALLERY',about:'STUDIO',team:'TEAM',projects:'PROJECTS',bot:'ART BOT',order:'ORDER',faq:'FAQ'};
 const bgws=Object.entries(BGW).map(([id,t],i)=>{const sc=document.getElementById(id);if(!sc)return null;const d=document.createElement('div');d.className='bgw';d.textContent=t;d.setAttribute('aria-hidden','true');sc.prepend(d);return{d,sc,dir:i%2?1:-1}}).filter(Boolean);
-/* ---------- reel ---------- */
-const reel=q('#reel'),track=reel.querySelector('.reel-track'),rbar=reel.querySelector('.reel-bar i'),rcs=Q('.rc');
-rcs.forEach(c=>c.addEventListener('click',()=>{const t=Q('.tile')[D.findIndex(d=>d[0]==c.dataset.f)];t&&t.click()}));
 /* ---------- lightbox zoom from the clicked art ---------- */
-let src=null,srcT=0;document.addEventListener('click',e=>{if(!e.isTrusted)return;const t=e.target.closest('.tile,.rc,.aotd img');if(t){src=(t.querySelector('img')||t).getBoundingClientRect();srcT=performance.now()}},true);
+let src=null,srcT=0;document.addEventListener('click',e=>{if(!e.isTrusted)return;const t=e.target.closest('.tile,.aotd img');if(t){src=(t.querySelector('img')||t).getBoundingClientRect();srcT=performance.now()}},true);
 const LI=q('#lb img');LI.addEventListener('load',()=>{if(RM||!src||performance.now()-srcT>1500)return;const r=LI.getBoundingClientRect();LI.classList.remove('pop');LI.animate([{transform:`translate(${src.left+src.width/2-(r.left+r.width/2)}px,${src.top+src.height/2-(r.top+r.height/2)}px) scale(${src.width/r.width},${src.height/r.height})`,borderRadius:'18px',filter:'brightness(1.3)'},{transform:'none',borderRadius:'10px',filter:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});src=null});
 if(RM)return;
 /* ---------- marquee, skew, parallax loop (reads first, then writes) ---------- */
-const mqs=Q('.mq .tr');let mqx=0,mdir=1,ly=scrollY,vel=0,lastSk=99,mqW=mqs.length?mqs[0].offsetWidth:1,VH=innerHeight,VW=innerWidth,reelTot=0,trackMax=0;
+const mqs=Q('.mq .tr');let mqx=0,mdir=1,ly=scrollY,vel=0,lastSk=99,mqW=mqs.length?mqs[0].offsetWidth:1,VH=innerHeight,VW=innerWidth;
 const skewEls=Q('.grid,.cards'),aotd=q('.aotd');
-function measure(){VH=innerHeight;VW=innerWidth;mqW=mqs.length?mqs[0].offsetWidth||1:1;reelTot=reel.offsetHeight-VH;trackMax=track.scrollWidth-VW}
+function measure(){VH=innerHeight;VW=innerWidth;mqW=mqs.length?mqs[0].offsetWidth||1:1}
 measure();addEventListener('resize',measure);addEventListener('load',measure);
 const near=new Set();const nio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target)),{rootMargin:'200px 0px'});
-[aotd,reel,...bgws.map(o=>o.sc),...skewEls].forEach(e=>nio.observe(e));
+[aotd,...bgws.map(o=>o.sc),...skewEls].forEach(e=>nio.observe(e));
 /* dust particles: 1x resolution, fewer motes, paused while hidden */
 const cv=document.createElement('canvas');cv.id='dust';document.body.prepend(cv);const cx=cv.getContext('2d');
 function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
@@ -461,16 +442,12 @@ function loop(t){fr++;const y=scrollY,dy=y-ly;ly=y;vel+=(dy-vel)*.18;if(Math.abs
  const sk=Math.round(clamp(vel*.07,-7,7)*20)/20;
  /* ---- read phase ---- */
  const ar=near.has(aotd)?aotd.getBoundingClientRect():null;
- const rr=near.has(reel)?reel.getBoundingClientRect():null;
  const bgr=bgws.map(o=>near.has(o.sc)?o.sc.getBoundingClientRect().top:null);
- const rcr=rr?rcs.map(c=>{const r=c.getBoundingClientRect();return r.left+r.width/2}):null;
  /* ---- write phase ---- */
  if(sk!==lastSk){lastSk=sk;const tf=sk?`skewY(${sk}deg)`:'';skewEls.forEach(e=>{if(near.has(e))e.style.transform=tf})}
  if(mqs.length){mqx-=(1.1+Math.min(14,Math.abs(vel)*.35))*mdir;mqx=((mqx%mqW)+mqW)%mqW-mqW;const tf=`translate3d(${mqx.toFixed(1)}px,0,0) skewX(${(-sk*1.5).toFixed(2)}deg)`;mqs.forEach(m=>m.style.transform=tf)}
  if(ar&&ar.top<VH&&ar.bottom>0){const k=clamp(1-(ar.top-VH*.15)/(VH*.75),0,1);aotd.style.transform=`perspective(1200px) rotateX(${((1-k)*18).toFixed(2)}deg) scale(${(.86+.14*k).toFixed(3)})`;aotd.style.opacity=(.3+.7*k).toFixed(2)}
  bgws.forEach((o,i)=>{if(bgr[i]===null)return;o.d.style.transform=`translate3d(${(o.dir*(bgr[i]/VH-.3)*28).toFixed(2)}vw,0,0)`});
- if(rr&&rr.top<VH&&rr.bottom>0){const p=clamp(-rr.top/reelTot,0,1);track.style.transform=`translate3d(${(-p*trackMax).toFixed(1)}px,0,0)`;rbar.style.width=(p*100).toFixed(2)+'%';
-  rcs.forEach((c,i)=>{const o=(rcr[i]-VW/2)/VW;c.style.transform=`perspective(1100px) rotateY(${(o*-22).toFixed(2)}deg) translateZ(${(-Math.abs(o)*120).toFixed(1)}px)`;c.firstChild.firstChild.style.transform=`translate3d(${(o*-14).toFixed(2)}%,0,0) scale(1.25)`})}
  /* ---- particles every 2nd frame ---- */
  if(fr%2==0){cx.clearRect(0,0,cv.width,cv.height);cx.globalCompositeOperation='lighter';for(const p of PS){p.y-=2*(p.s+vel*.05*p.r);p.x+=Math.sin(t*.0009+p.ph)*.7;const dx=p.x-MX,dy2=p.y-MY,dd=dx*dx+dy2*dy2;if(dd<14400){const d=Math.sqrt(dd)+1,f=(1-d/120)*4;p.x+=dx/d*f;p.y+=dy2/d*f}
   if(p.y<-10)p.y=VH+10;if(p.y>VH+10)p.y=-10;if(p.x<-10)p.x=VW+10;if(p.x>VW+10)p.x=-10;const R=p.r*5;cx.drawImage(sprite(cols[p.c]),p.x-R,p.y-R,R*2,R*2)}}
@@ -478,7 +455,7 @@ function loop(t){fr++;const y=scrollY,dy=y-ly;ly=y;vel+=(dy-vel)*.18;if(Math.abs
 requestAnimationFrame(loop);
 /* ---------- custom cursor ---------- */
 if(FINE){const R=q('#ring'),Dt=q('#dot');let rx=MX,ry=MY;(function cl(){rx+=(MX-rx)*.17;ry+=(MY-ry)*.17;R.style.transform=`translate3d(${rx}px,${ry}px,0)`;Dt.style.transform=`translate3d(${MX}px,${MY}px,0)`;requestAnimationFrame(cl)})();
- document.addEventListener('mouseover',e=>{const t=e.target;R.classList.toggle('big',!!t.closest('.tile,.rc,.aotd img'));R.classList.toggle('mid',!t.closest('.tile,.rc,.aotd img')&&!!t.closest('a,button,summary,input'))});
+ document.addEventListener('mouseover',e=>{const t=e.target;R.classList.toggle('big',!!t.closest('.tile,.aotd img'));R.classList.toggle('mid',!t.closest('.tile,.aotd img')&&!!t.closest('a,button,summary,input'))});
  addEventListener('mousedown',()=>R.classList.add('down'));addEventListener('mouseup',()=>R.classList.remove('down'))}
 
 })();
