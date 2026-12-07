@@ -148,15 +148,7 @@ def render(arts):
 
     s = s[:gi] + "\n".join(tile(i, a) for i, a in enumerate(shown)) + s[ge:]
 
-    # самые свежие арты: лента «Свежие работы», фон первого экрана, превью для соцсетей
-    reel = "".join(
-        f'<figure class="rc" data-f="{a["f"]}"><div class="rc-im"><img src="img/full/{a["f"][:-4]}.webp" '
-        f'width="{a["w"]}" height="{a["h"]}" alt="{html.escape(a["t"])} — ArtRaccoon studio" loading="lazy" decoding="async">'
-        f'</div><figcaption><b>{k:02d}</b><span>{html.escape(a["t"])}<i>{html.escape(CATN.get(a["c"], ""))}</i></span>'
-        f'</figcaption></figure>' for k, a in enumerate(shown[:8], 1))
-    s, c = re.subn(r'<div class="reel-track">.*?</div><div class="reel-bar">',
-                   lambda _: f'<div class="reel-track">{reel}</div><div class="reel-bar">', s, count=1, flags=re.S)
-    assert c == 1, "не найдена лента"
+    # самые свежие арты: фон первого экрана, превью для соцсетей
     bg = "".join(f'<img src="img/thumb/{a["f"][:-4]}.webp" alt="">' for a in shown[:6])
     s, c = re.subn(r'<div class="bg">(?:<img [^>]*>)+</div>', lambda _: f'<div class="bg">{bg}</div>', s, count=1)
     assert c == 1, "не найден фон первого экрана"
