@@ -146,7 +146,7 @@ html.intro-out #intro .cur.t{transform:translateY(-100%)}html.intro-out #intro .
 #intro .ic{position:relative;text-align:center;transition:opacity .35s,transform .5s var(--ease)}
 html.intro-out #intro .ic{opacity:0;transform:scale(.8)}
 #intro .ic-coon{width:130px;height:130px;margin:auto;animation:ibounce .7s cubic-bezier(.3,0,.5,1) infinite alternate}
-#intro .ic-coon img{width:117%;height:117%;margin:-5% 0 0 -8%}
+#intro .ic-coon{font-size:84px;line-height:130px;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--a2) 60%,transparent))}
 @keyframes ibounce{from{transform:translateY(0) scale(1.08,.92)}to{transform:translateY(-26px) scale(.96,1.05)}}
 #intro .ic-n{font-size:clamp(3em,10vw,6em);font-weight:900;line-height:1;margin-top:10px;background:linear-gradient(90deg,var(--a),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 #intro .ic-t{letter-spacing:.5em;text-transform:uppercase;font-size:.8em;opacity:.7;margin:6px 0 14px}
@@ -208,48 +208,13 @@ section h2 small{font-variant-numeric:tabular-nums}
 #dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--a)}
 @media(pointer:coarse){#ring,#dot{display:none}}
 html.past .hero .bg img,html.past .orb,html.past .hero h1,html.past .hero h1:before,html.past .hero h1:after,html.past .scroll-cue:before{animation-play-state:paused}html.past .hero .bg,html.past .orb{visibility:hidden}
-/* ===== raccoon companion (raster sprite, transform-only animation) ===== */
-#navcoon{display:inline-block;transition:transform .5s var(--ease),opacity .3s}
-#navcoon.gone{transform:scale(0) rotate(260deg);opacity:0}
-.coon{position:fixed;left:0;top:0;z-index:40;width:104px;height:104px;pointer-events:none;opacity:0;will-change:transform;contain:layout style}
-.coon.on{opacity:1}
-.coon .sq{width:100%;height:100%;transform-origin:50% 96%;transition:transform .13s ease-out;pointer-events:auto;cursor:pointer}
-.coon .art{width:100%;height:100%;transform-origin:50% 58%;will-change:transform}
-.coon .bob{position:relative;width:100%;height:100%;transform-origin:50% 96%}
-.coon .ci{position:absolute;width:116.7%;height:116.7%;left:-8.3%;top:-5%;max-width:none;user-select:none;-webkit-user-drag:none}
-.coon .cs{opacity:0}.coon.sleep .cs{opacity:1}.coon.sleep .ci:not(.cs){opacity:0}
-.coon.idle .bob{animation:cbob 2.4s ease-in-out infinite}
-@keyframes cbob{50%{transform:translateY(-3px) scale(1.03,.97)}}
-.coon.sleep .bob{animation:csleep 2.8s ease-in-out infinite}
-@keyframes csleep{50%{transform:scale(1.05,.95)}}
-.coon.look .bob{animation:clook 1.6s var(--ease)}
-@keyframes clook{25%,45%{transform:scaleX(-1) rotate(-4deg)}65%{transform:rotate(5deg)}}
-.coon.wag .bob{animation:cwag .14s ease-in-out 8 alternate}
-@keyframes cwag{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-.coon.stretch .bob{animation:cstretch 1s var(--ease)}
-@keyframes cstretch{25%{transform:scale(1.16,.82)}55%{transform:scale(.9,1.16)}80%{transform:scale(1.04,.97)}}
-.coon.pop .art{animation:cpop .45s var(--ease)}
-@keyframes cpop{from{transform:scale(0) rotate(-200deg)}70%{transform:scale(1.25) rotate(10deg)}}
-.coon.ghost{z-index:39;pointer-events:none;opacity:.4;animation:cghost .36s ease-out forwards}
-.coon.ghost .cs{display:none}
-@keyframes cghost{to{opacity:0;scale:.8}}
-.pt{position:fixed;left:0;top:0;z-index:41;pointer-events:none;translate:-50% -50%;animation:pt var(--t,.7s) var(--ease) forwards;color:var(--c,#fff);font-size:var(--fs,15px);line-height:1;will-change:transform,opacity}
-@keyframes pt{to{transform:translate(var(--dx),var(--dy)) scale(var(--s,.2)) rotate(var(--r,0deg));opacity:0}}
-.pt.dust{width:var(--sz,10px);height:var(--sz,10px);border-radius:50%;background:radial-gradient(circle,#ffffffaa,#fff0 70%)}
-.pt.ring{width:26px;height:10px;border:2px solid var(--c);border-radius:50%;animation:ptring .55s ease-out forwards}
-@keyframes ptring{to{transform:scale(var(--rs,5),var(--rs2,3.2));opacity:0}}
-.pt.flash{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#fff,var(--c) 30%,transparent 70%);animation:ptflash .5s ease-out forwards}
-@keyframes ptflash{from{transform:scale(.2);opacity:1}to{transform:scale(2.4);opacity:0}}
-.pt.z{font-weight:900;font-style:italic;animation:ptz 1.8s ease-out forwards}
-@keyframes ptz{to{transform:translate(var(--dx),-46px) scale(1.4) rotate(-12deg);opacity:0}}
-body:has(#lb.open) .coon{opacity:0!important;pointer-events:none}
-@media(max-width:800px){.coon{width:78px;height:78px}}
-@media(prefers-reduced-motion:reduce){section h2 .ch{opacity:1;transform:none}#dust,#ring,#dot,.ghost,.pt,#intro{display:none!important}#reel{height:auto}.reel-pin{position:relative;height:auto;padding:60px 0}.reel-track{overflow-x:auto;width:auto}.tile.rv:not(.in){clip-path:none}.tile.rv:not(.in) img{transform:none}.card.rv:not(.in){transform:none}}
+
+@media(prefers-reduced-motion:reduce){section h2 .ch{opacity:1;transform:none}#dust,#ring,#dot,#intro{display:none!important}#reel{height:auto}.reel-pin{position:relative;height:auto;padding:60px 0}.reel-track{overflow-x:auto;width:auto}.tile.rv:not(.in){clip-path:none}.tile.rv:not(.in) img{transform:none}.card.rv:not(.in){transform:none}}
 </style></head><body>
 <script>try{if(!sessionStorage.getItem("arIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("arIntro","1")}}catch(e){}</script>
-<div id="intro" aria-hidden="true"><div class="cur t"></div><div class="cur b"></div><div class="ic"><div class="ic-coon"></div><div class="ic-n">0</div><div class="ic-t">ArtRaccoon studio</div><div class="ic-bar"><i></i></div></div></div>
+<div id="intro" aria-hidden="true"><div class="cur t"></div><div class="cur b"></div><div class="ic"><div class="ic-coon">🦝</div><div class="ic-n">0</div><div class="ic-t">ArtRaccoon studio</div><div class="ic-bar"><i></i></div></div></div>
 <div id="prog"></div>
-<nav><b><span id="navcoon">🦝</span> ArtRaccoon</b><div class="navl"><a href="#gallery">Галерея</a><a class="x" href="#about">О студии</a><a class="x" href="#team">Команда</a><a href="#bot">Бот</a><a href="#order">Заказать</a><a class="x" href="#faq">FAQ</a></div><div class="dots" title="Цвет акцента"><button style="background:#ff8a3d" data-a="#ff8a3d" aria-label="Оранжевый"></button><button style="background:#c04dff" data-a="#c04dff" aria-label="Фиолетовый"></button><button style="background:#3de0ff" data-a="#3de0ff" aria-label="Голубой"></button><button style="background:#ff4d8d" data-a="#ff4d8d" aria-label="Розовый"></button></div></nav>
+<nav><b>🦝 ArtRaccoon</b><div class="navl"><a href="#gallery">Галерея</a><a class="x" href="#about">О студии</a><a class="x" href="#team">Команда</a><a href="#bot">Бот</a><a href="#order">Заказать</a><a class="x" href="#faq">FAQ</a></div><div class="dots" title="Цвет акцента"><button style="background:#ff8a3d" data-a="#ff8a3d" aria-label="Оранжевый"></button><button style="background:#c04dff" data-a="#c04dff" aria-label="Фиолетовый"></button><button style="background:#3de0ff" data-a="#3de0ff" aria-label="Голубой"></button><button style="background:#ff4d8d" data-a="#ff4d8d" aria-label="Розовый"></button></div></nav>
 <header class="hero"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><a class="scroll-cue" href="#day" aria-label="Листать вниз"></a><div class="bg"><img src="img/thumb/g3079_02.webp" alt=""><img src="img/thumb/g3067_10.webp" alt=""><img src="img/thumb/g3019_56.webp" alt=""><img src="img/thumb/g3023_52.webp" alt=""><img src="img/thumb/g3020_55.webp" alt=""><img src="img/thumb/g3028_48.webp" alt=""></div>
 <div class="in"><span class="tag">anime art studio · SFW</span><h1 data-t="ArtRaccoon studio">ArtRaccoon studio</h1>
 <p class="lead">Команда Енота: атмосферные аниме-арты — девушки-кошки, ведьмы и Хеллоуин, фэнтези, ночной город и любимые герои. В галерее сайта — 56 артов из нашего Telegram-канала.</p>
@@ -435,14 +400,13 @@ Q('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingCl
 })();
 </script><div id="ring" aria-hidden="true"><span>смотреть</span></div><div id="dot" aria-hidden="true"></div>
 
-<div class="coon" id="coon" aria-hidden="true"><div class="sq"><div class="art"><div class="bob"><img class="ci" src="img/coon.webp" alt="" width="280" height="280" decoding="async"><img class="ci cs" src="img/coon-sleep.webp" alt="" width="280" height="280" loading="lazy" decoding="async"></div></div></div></div>
+
 <script id="motion2-js">
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches,Q=s=>[...document.querySelectorAll(s)],q=s=>document.querySelector(s),H=document.documentElement;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let MX=innerWidth/2,MY=innerHeight/2,lastInput=performance.now();
 addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;lastInput=performance.now()},{passive:true});
 /* ---------- intro ---------- */
-const COON=q('#coon');
-if(H.classList.contains('intro')){const I=q('#intro');I.querySelector('.ic-coon').innerHTML='<img src="img/coon.webp" alt="" width="280" height="280">';const n=I.querySelector('.ic-n'),b=I.querySelector('.ic-bar i'),t0=performance.now();
+if(H.classList.contains('intro')){const I=q('#intro');const n=I.querySelector('.ic-n'),b=I.querySelector('.ic-bar i'),t0=performance.now();
 (function f(t){const k=Math.min(1,(t-t0)/1500),v=Math.round(100*(1-Math.pow(1-k,3)));n.textContent=v;b.style.width=v+'%';if(k<1)requestAnimationFrame(f);else{H.classList.add('intro-out');setTimeout(()=>H.classList.remove('intro'),380);setTimeout(()=>{I.remove();H.classList.remove('intro-out')},1300)}})(t0)}
 /* ---------- headings: letters + scramble ---------- */
 Q('section h2').forEach(h=>{h.setAttribute('aria-label',h.textContent.trim());let i=0;[...h.childNodes].forEach(nd=>{if(nd.nodeType!=3||!nd.textContent.trim())return;const fr=document.createDocumentFragment();nd.textContent.trim().split(/\s+/).forEach((wd,wi)=>{if(wi)fr.appendChild(document.createTextNode(' '));const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');[...wd].forEach(ch=>{const c=document.createElement('span');c.className='ch';c.textContent=ch;c.style.setProperty('--d',(i++*32)+'ms');w.appendChild(c)});fr.appendChild(w)});nd.replaceWith(fr)})});
@@ -494,59 +458,8 @@ function loop(t){fr++;const y=scrollY,dy=y-ly;ly=y;vel+=(dy-vel)*.18;if(Math.abs
 requestAnimationFrame(loop);
 /* ---------- custom cursor ---------- */
 if(FINE){const R=q('#ring'),Dt=q('#dot');let rx=MX,ry=MY;(function cl(){rx+=(MX-rx)*.17;ry+=(MY-ry)*.17;R.style.transform=`translate3d(${rx}px,${ry}px,0)`;Dt.style.transform=`translate3d(${MX}px,${MY}px,0)`;requestAnimationFrame(cl)})();
- document.addEventListener('mouseover',e=>{const t=e.target;R.classList.toggle('big',!!t.closest('.tile,.rc,.aotd img'));R.classList.toggle('mid',!t.closest('.tile,.rc,.aotd img')&&!!t.closest('a,button,summary,input,.coon .sq'))});
+ document.addEventListener('mouseover',e=>{const t=e.target;R.classList.toggle('big',!!t.closest('.tile,.rc,.aotd img'));R.classList.toggle('mid',!t.closest('.tile,.rc,.aotd img')&&!!t.closest('a,button,summary,input'))});
  addEventListener('mousedown',()=>R.classList.add('down'));addEventListener('mouseup',()=>R.classList.remove('down'))}
 
-/* ================= raccoon companion ================= */
-const C=COON,SQ=C.querySelector('.sq'),ART=C.querySelector('.art'),NC=q('#navcoon');
-const SEL='section h2, .aotd, .tile, .card, .chat, details, .filters, .rc';
-/* only elements near the screen are ever measured */
-const seen=new Set();const sio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));Q(SEL).forEach(e=>sio.observe(e));
-let on=false,perch=null,fx=.5,x=0,y=0,face=1,jump=null,lastJump=0,lastScroll=0,think=0,lastGhost=0,lastSpark=0,nextAct=performance.now()+4000,sleeping=false,lastZ=0,CS=C.offsetWidth;
-addEventListener('resize',()=>CS=C.offsetWidth);
-addEventListener('scroll',()=>{lastScroll=lastInput=performance.now()},{passive:true});
-function navPos(){const r=NC.getBoundingClientRect();return{x:r.left+r.width/2,y:r.bottom+CS*.3}}
-function target(el,f){if(el==='rest')return{x:CS*.7,y:innerHeight-4};if(!el)return navPos();const r=el.getBoundingClientRect();
- if(el.tagName=='H2'){const ws=el.querySelectorAll('.w'),w=ws[ws.length-1];if(w){const t=w.getBoundingClientRect();return{x:Math.min(t.right+CS*.6,r.right-CS/2),y:t.bottom+3}}}
- return{x:r.left+r.width*f,y:r.top+4}}
-function visible(el,r){r=r||el.getBoundingClientRect();return r.height>0&&r.top>84&&r.top<innerHeight*.82&&r.left>-5&&r.right<innerWidth+5}
-function pick(){let best=null,bs=1e9;const mid=innerHeight*.42;for(const el of seen){if(el.classList.contains('hide'))continue;const r=el.getBoundingClientRect();if(!visible(el,r))continue;const sc=Math.abs(r.top-mid)+(el===perch?-150:0)+Math.random()*40;if(sc<bs){bs=sc;best=el}}return best}
-let ptN=0;function pt(cls,px,py,vars,txt){if(ptN>40)return;ptN++;const e=document.createElement('span');e.className='pt '+cls;e.style.left=px+'px';e.style.top=py+'px';for(const k in vars)e.style.setProperty(k,vars[k]);if(txt)e.textContent=txt;document.body.appendChild(e);setTimeout(()=>{e.remove();ptN--},1900)}
-const AC=['var(--a)','var(--a2)','var(--a3)','#ff8fb0'];
-function burst(kind,px,py){if(kind=='appear'){pt('flash',px,py,{'--c':'var(--a2)'});pt('ring',px,py,{'--c':'var(--a)','--rs':7,'--rs2':7});for(let i=0;i<12;i++){const a=Math.PI*2*i/12,d=50+Math.random()*50;pt('',px,py,{'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--c':AC[i%4],'--fs':(10+Math.random()*12)+'px','--r':(Math.random()*360)+'deg','--t':'.8s'},'✦★✧'[i%3])}}
- if(kind=='take'){pt('ring',px,py,{'--c':'#ffffff80','--rs':3.5,'--rs2':1.6});for(let i=0;i<3;i++)pt('dust',px+(Math.random()-.5)*20,py,{'--dx':(Math.random()-.5)*50+'px','--dy':(6+Math.random()*10)+'px','--s':2.2,'--sz':(8+Math.random()*8)+'px','--t':'.5s'})}
- if(kind=='land'){pt('ring',px,py,{'--c':'var(--a)','--rs':5.5,'--rs2':2.2});for(let i=0;i<6;i++){const s=i%2?1:-1;pt('dust',px+s*10,py-3,{'--dx':s*(25+Math.random()*45)+'px','--dy':(-6-Math.random()*16)+'px','--s':2.5,'--sz':(9+Math.random()*9)+'px','--t':'.6s'})}}
- if(kind=='heart'){for(let i=0;i<8;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,d=40+Math.random()*50;pt('',px,py,{'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--c':AC[i%4],'--fs':(12+Math.random()*12)+'px','--r':((Math.random()-.5)*90)+'deg','--s':.6,'--t':'.9s'},'♥')}}}
-function setS(s){C.classList.remove('crouch','air','idle');if(s)C.classList.add(s)}
-function squash(a,b){SQ.style.transform=`scale(${a},${b})`}
-function wake(){if(sleeping){sleeping=false;C.classList.remove('sleep')}}
-function hop(el,cb,spin){wake();lastJump=performance.now();const same=el===perch&&el!==null;perch=el;if(!same)fx=.25+Math.random()*.5;
- const from={x:clamp(x,20,innerWidth-20),y:clamp(y,40,innerHeight+10)};setS('crouch');squash(1.22,.76);
- setTimeout(()=>{const tg=target(perch,fx),dx=tg.x-from.x,dist=Math.hypot(dx,tg.y-from.y);if(Math.abs(dx)>8)face=dx>0?1:-1;jump={t0:performance.now(),from,d:same?520:460+Math.min(440,dist*.45),cb,spin:(spin||(dist>240&&Math.random()<.5))?(Math.random()<.5?1:2)*face:0};setS('air');squash(.84,1.2);burst('take',from.x,from.y)},130)}
-function land(cb){setS('idle');squash(1.28,.74);burst('land',x,y);setTimeout(()=>squash(.94,1.06),120);setTimeout(()=>squash(1,1),240);nextAct=performance.now()+2500+Math.random()*3500;cb&&cb()}
-function ghost(){const g=C.cloneNode(true);g.removeAttribute('id');g.className='coon on ghost';g.style.transform=C.style.transform;document.body.appendChild(g);setTimeout(()=>g.remove(),380)}
-function act(now){if(sleeping){if(now-lastZ>1100){lastZ=now;pt('z',x+CS*.25,y-CS*.85,{'--dx':(8+Math.random()*14)+'px','--c':'var(--a3)','--fs':(12+Math.random()*8)+'px'},'z')}return}
- if(now-lastInput>14000){sleeping=true;C.classList.add('sleep');return}
- if(now<nextAct)return;nextAct=now+3500+Math.random()*4500;const r=Math.random();
- if(r<.3){C.classList.add('look');setTimeout(()=>C.classList.remove('look'),1600)}else if(r<.52){C.classList.add('wag');setTimeout(()=>C.classList.remove('wag'),1200)}else if(r<.74){C.classList.add('stretch');setTimeout(()=>C.classList.remove('stretch'),1000)}else hop(perch,null,1)}
-function brain(now){const want=scrollY>260;if(jump||C.classList.contains('crouch'))return;if(want&&!on){appear();return}if(!want&&on){vanish();return}if(!on)return;
- if(now-lastJump>700){const cur=perch&&perch!=='rest'&&visible(perch);if(!cur||now-lastScroll<500){const nb=pick();if(!nb){if(!cur&&perch!=='rest'){hop('rest');return}}else if(nb!==perch){hop(nb);return}}}
- if(now-lastJump>1500)act(now)}
-let px0=-1,py0=-1;
-function frame(t){if(t-think>180){think=t;brain(t)}
- if(jump){const k=Math.min(1,(t-jump.t0)/jump.d),tg=target(perch,fx),f0=jump.from,dx=tg.x-f0.x;
-  let h=Math.max(60,Math.abs(dx)*.28+Math.max(0,f0.y-tg.y)*.45);h=Math.min(h,Math.max(34,Math.min(f0.y,tg.y)-CS-8));
-  const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;x=f0.x+dx*e;y=f0.y+(tg.y-f0.y)*e-4*h*k*(1-k);
-  ART.style.transform=`scaleX(${face}) rotate(${jump.spin?(Math.abs(jump.spin)*360*e).toFixed(1):(k<.5?-14:12)}deg)`;
-  if(t-lastGhost>70){lastGhost=t;ghost()}if(t-lastSpark>90){lastSpark=t;pt('',x+(Math.random()-.5)*20,y-CS*.4,{'--dx':(-face*20)+'px','--dy':(10+Math.random()*20)+'px','--c':AC[Math.floor(Math.random()*4)],'--fs':(8+Math.random()*8)+'px','--t':'.6s'},'✦')}
-  if(k>=1){const cb=jump.cb;jump=null;ART.style.transform=`scaleX(${face})`;const g=target(perch,fx);x=g.x;y=g.y;land(cb)}}
- else if(on&&perch&&perch!=='rest'&&(t-lastScroll<400||t-think<20)){const g=target(perch,fx);x=g.x;y=g.y}
- else if(on&&perch==='rest'){x=CS*.7;y=innerHeight-4}
- if(x!==px0||y!==py0){px0=x;py0=y;C.style.transform=`translate3d(${(x-CS/2).toFixed(1)}px,${(y-CS).toFixed(1)}px,0)`}
- requestAnimationFrame(frame)}
-function appear(){on=true;const p=navPos();x=p.x;y=p.y;NC.classList.add('gone');burst('appear',p.x,p.y-CS*.5);C.classList.add('on','pop','idle');setTimeout(()=>{C.classList.remove('pop');hop(pick())},450)}
-function vanish(){on=false;hop(null,()=>{if(on)return;C.classList.remove('on','idle');NC.classList.remove('gone');const p=navPos();burst('appear',p.x,p.y-CS*.5);perch=null})}
-SQ.addEventListener('click',()=>{lastInput=performance.now();const r=C.getBoundingClientRect();burst('heart',r.left+r.width/2,r.top+r.height*.35);if(!jump)hop(perch,null,1)});
-requestAnimationFrame(frame);
 })();
 </script></body></html>
