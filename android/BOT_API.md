@@ -1,14 +1,14 @@
 # Генерации прямо в приложении
 
 Приложение рисует через посредника (relay) из репозитория бота `raccoonas-bot`,
-ветка `claude/android-app-relay`, папка `apprelay/`: основной вариант — бесплатный
-Cloudflare Worker (`worker.js`), запасной — компьютер студии (`server.mjs`).
+ветка `claude/android-app-relay`, папка `apprelay/` (`server.mjs`). Он работает на компьютере
+студии рядом с `kicker.sh`; токен бота не покидает эту машину.
 Пошаговая настройка — в `apprelay/README.md` того репозитория.
 
 Адрес ретранслятора приложение берёт из `app/api.json` на сайте:
 
 ```json
-{"bot_api": "https://artraccoon-relay.<аккаунт>.workers.dev/"}
+{"bot_api": "https://<машина>.<tailnet>.ts.net/"}
 ```
 
 Пока поле пустое, приложение работает в запасном режиме — отправляет описание в бота в Telegram.
