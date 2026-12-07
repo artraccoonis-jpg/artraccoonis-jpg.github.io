@@ -51,6 +51,8 @@ class BotViewModel @JvmOverloads constructor(
     val arts = MutableStateFlow<List<BotArt>>(emptyList())
     val images = MutableStateFlow<Map<Long, File>>(emptyMap())
     val sending = MutableStateFlow(false)
+    /** Окно «Пакеты и подписки» (открывается с экрана «Создать» и из панели баланса). */
+    val packsOpen = MutableStateFlow(false)
     val linking = MutableStateFlow(false)
     val message = MutableStateFlow<String?>(null)
     val messageRes = MutableStateFlow<Int?>(null)

@@ -157,4 +157,20 @@
     <string name="bot_in_tg_too">This art was also sent to you in Telegram</string>
     <string name="bot_sale">🔥 %1$d%% off until %2$s</string>
     <string name="bot_out">No generations left for today</string>
+    <string name="menu">Menu</string>
+    <string name="status_queue_short">#%1$d</string>
+    <string name="status_drawing_short">Drawing</string>
+    <string name="status_login">Sign in</string>
+    <string name="drawer_tagline">Art studio · @RaccoonasBot</string>
+    <string name="menu_wallet">Balance &amp; packs</string>
+    <string name="menu_bot">Bot in Telegram</string>
+    <string name="wallet_title">Balance</string>
+    <string name="wallet_available">generations available</string>
+    <string name="wallet_free_today">Free today</string>
+    <string name="wallet_bonus">Bonus</string>
+    <string name="wallet_paid">Purchased</string>
+    <string name="wallet_until">until %1$s</string>
+    <string name="wallet_now">Drawing now</string>
+    <string name="wallet_tg">For now generations go through the Telegram bot — your balance is there.</string>
+    <string name="wallet_today">today</string>
 </resources>

@@ -169,4 +169,20 @@
     <string name="bot_in_tg_too">Этот арт также пришёл тебе в Telegram</string>
     <string name="bot_sale">🔥 Скидка %1$d%% до %2$s</string>
     <string name="bot_out">Генерации на сегодня закончились</string>
+    <string name="menu">Меню</string>
+    <string name="status_queue_short">№%1$d</string>
+    <string name="status_drawing_short">Рисую</string>
+    <string name="status_login">Войти</string>
+    <string name="drawer_tagline">Студия артов · @RaccoonasBot</string>
+    <string name="menu_wallet">Баланс и пакеты</string>
+    <string name="menu_bot">Бот в Telegram</string>
+    <string name="wallet_title">Баланс</string>
+    <string name="wallet_available">генераций доступно</string>
+    <string name="wallet_free_today">Бесплатно сегодня</string>
+    <string name="wallet_bonus">Бонусные</string>
+    <string name="wallet_paid">Купленные</string>
+    <string name="wallet_until">до %1$s</string>
+    <string name="wallet_now">Сейчас рисуется</string>
+    <string name="wallet_tg">Пока генерации идут через бота в Telegram — баланс виден там.</string>
+    <string name="wallet_today">сегодня</string>
 </resources>

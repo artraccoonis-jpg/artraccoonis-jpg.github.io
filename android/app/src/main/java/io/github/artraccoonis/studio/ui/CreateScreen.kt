@@ -135,7 +135,6 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
     val msg by vm.message.collectAsState()
     val msgRes by vm.messageRes.collectAsState()
     val ideas = stringArrayResource(R.array.bot_ideas_list)
-    var showPacks by remember { mutableStateOf(false) }
     var openArt by remember { mutableStateOf<BotArt?>(null) }
     val context = LocalContext.current
 
@@ -147,8 +146,13 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
     val ready = mode == BotMode.READY
     val out = me?.wallet?.let { it.left <= 0 && it.bonus <= 0 && it.paid <= 0 } == true
 
+    // новая генерация — прокрутить к карточке результата (она сразу под шапкой)
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(current?.job) { if (current != null && ready) list.animateScrollToItem(1) }
+
     LazyColumn(
         Modifier.fillMaxSize().imePadding(),
+        state = list,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottomPadding.calculateBottomPadding() + 20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -157,6 +161,12 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
 
         if (mode == BotMode.LOGIN) item(key = "login") {
             LoginCard(linking, onLogin = vm::login, onCancel = vm::cancelLogin)
+        }
+
+        current?.let { c ->
+            if (ready) item(key = "current") {
+                CurrentCard(c, onCancel = vm::cancelCurrent, onClose = vm::dismissCurrent, onMessage = onMessage, onOpen = { f -> openArt = BotArt(c.job, raw = c.prompt).also { vm.images.value = vm.images.value + (c.job to f) } })
+            }
         }
 
         if (ready && me != null) item(key = "opts") {
@@ -240,7 +250,7 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
                 }
                 Spacer(Modifier.height(10.dp))
                 OutlinedButton(
-                    onClick = { if (ready && me != null) showPacks = true else ArtActions.openBot(context, BOT_USERNAME) },
+                    onClick = { if (ready && me != null) vm.packsOpen.value = true else ArtActions.openBot(context, BOT_USERNAME) },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(18.dp),
                 ) {
@@ -248,12 +258,6 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.bot_buy))
                 }
-            }
-        }
-
-        current?.let { c ->
-            if (ready) item(key = "current") {
-                CurrentCard(c, onCancel = vm::cancelCurrent, onClose = vm::dismissCurrent, onMessage = onMessage, onOpen = { f -> openArt = BotArt(c.job, raw = c.prompt).also { vm.images.value = vm.images.value + (c.job to f) } })
             }
         }
 
@@ -292,8 +296,6 @@ fun CreateScreen(bottomPadding: PaddingValues, onMessage: (Int) -> Unit, onText:
         }
     }
 
-    if (showPacks && me != null) PacksSheet(me!!, onDismiss = { showPacks = false }) { pack, tier -> showPacks = false; vm.buy(pack, tier) }
-
     openArt?.let { a ->
         ArtDialog(a, images[a.j], onDismiss = { openArt = null }, onMessage = onMessage, onToPrompt = { vm.prompt.value = a.raw; openArt = null })
     }
@@ -313,7 +315,7 @@ private fun Header(me: Me?, name: String, onLogout: () -> Unit) {
             .animateContentSize(),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(58.dp).clip(CircleShape).background(Card2), contentAlignment = Alignment.Center) { Text("🦝", fontSize = 32.sp) }
+            ArtRaccoonLogo(Modifier.size(58.dp))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.bot_title), style = MaterialTheme.typography.titleLarge.merge(TextStyle(brush = accentBrush(accent))))
@@ -443,12 +445,13 @@ private fun CurrentCard(c: CurrentGen, onCancel: () -> Unit, onClose: () -> Unit
         Spacer(Modifier.height(10.dp))
         when {
             c.active -> Box(
-                Modifier.fillMaxWidth().aspectRatio(0.85f).clip(RoundedCornerShape(18.dp))
-                    .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), Violet.copy(alpha = 0.25f)))),
+                Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(18.dp))
+                    .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), Violet.copy(alpha = 0.25f))))
+                    .background(shimmer()),
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("🎨", fontSize = 52.sp, modifier = Modifier.alpha(pulse))
+                    ArtRaccoonLogo(Modifier.size(84.dp).graphicsLayer { translationY = (pulse - 0.675f) * -36f; rotationZ = (pulse - 0.675f) * 14f })
                     Spacer(Modifier.height(8.dp))
                     Text(
                         if (c.status == "queued" && c.pos > 1) stringResource(R.string.bot_queued, c.pos) else stringResource(R.string.bot_drawing),
@@ -484,6 +487,17 @@ private fun CurrentCard(c: CurrentGen, onCancel: () -> Unit, onClose: () -> Unit
             else -> Text(c.error ?: "", color = MaterialTheme.colorScheme.error)
         }
     }
+}
+
+/** Блик, который бежит по карточке, пока арт рисуется. */
+@Composable
+private fun shimmer(): Brush {
+    val x by rememberInfiniteTransition(label = "sh").animateFloat(-1f, 2f, infiniteRepeatable(tween(1600, easing = androidx.compose.animation.core.LinearEasing)), label = "x")
+    val w = 900f
+    return Brush.linearGradient(
+        0f to Color.Transparent, 0.45f to Color.Transparent, 0.5f to Color.White.copy(alpha = 0.10f), 0.55f to Color.Transparent, 1f to Color.Transparent,
+        start = Offset(w * x - w, 0f), end = Offset(w * x, w),
+    )
 }
 
 @Composable
@@ -574,7 +588,7 @@ private fun ZoomableFile(file: File, modifier: Modifier) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PacksSheet(me: Me, onDismiss: () -> Unit, onBuy: (Int?, String?) -> Unit) {
+fun PacksSheet(me: Me, onDismiss: () -> Unit, onBuy: (Int?, String?) -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Card) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
             Text("⭐ " + stringResource(R.string.bot_packs_title), style = MaterialTheme.typography.titleLarge)

@@ -4,6 +4,8 @@ import android.util.Base64
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.ViewModelProvider
@@ -123,5 +125,21 @@ class BotScreenshotTest {
         }
         settle()
         rule.onRoot().captureRoboImage("../screenshots/9-create-queue.png")
+    }
+
+    @Test fun menu() {
+        start("tok")
+        settle()
+        rule.onNodeWithContentDescription("Меню").performClick()
+        settle()
+        rule.onRoot().captureRoboImage("../screenshots/10-menu.png")
+    }
+
+    @Test fun wallet() {
+        start("tok")
+        settle()
+        rule.onNodeWithTag("wallet-chip").performClick()
+        settle()
+        rule.onRoot().captureRoboImage("../screenshots/11-wallet.png")
     }
 }
