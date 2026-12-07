@@ -20,6 +20,7 @@ data class ViewerRequest(val arts: List<Art>, val start: Int, val slideshow: Boo
 
 sealed interface UiEvent {
     data class Message(val res: Int, val arg: Int? = null) : UiEvent
+    data class Text(val text: String) : UiEvent
 }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {

@@ -29,9 +29,13 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /** Картинки берутся прямо из файлов сайта в репозитории, без сети. */
-private class RepoImages(private val root: File) : Interceptor {
+class RepoImages(private val root: File) : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
-        val data = chain.request.data.toString()
+        val d = chain.request.data
+        if (d is File && d.exists()) {
+            return SuccessResult(BitmapFactory.decodeFile(d.path, BitmapFactory.Options().apply { inSampleSize = 2 }).asImage(), chain.request, DataSource.DISK)
+        }
+        val data = d.toString()
         val dir = if ("/img/full/" in data) "img/full" else "img/thumb"
         val f = File(root, dir + "/" + data.substringAfterLast('/'))
         if (!f.exists()) return ErrorResult(null, chain.request, IllegalStateException(data))

@@ -142,4 +142,31 @@
         <item>Ночной город под дождём, неоновые вывески, вид с крыши</item>
         <item>Рыцарь в серебряных доспехах у костра под звёздным небом</item>
     </string-array>
+    <string name="bot_unreachable">Бот сейчас недоступен. Попробуй чуть позже 🦝</string>
+    <string name="bot_relogin">Нужно заново войти через Telegram</string>
+    <string name="bot_linked">Готово! Аккаунт Telegram подключён 🦝</string>
+    <string name="bot_cancelled">Отменено — генерация вернулась на баланс.</string>
+    <string name="bot_failed_refund">Не получилось нарисовать — генерация вернулась на баланс.</string>
+    <string name="bot_login_title">Войди через Telegram</string>
+    <string name="bot_login_text">Один раз подтверди вход в боте — и рисуй прямо здесь: тот же баланс и 5 бесплатных в день, та же очередь, твои арты и в приложении, и в Telegram.</string>
+    <string name="bot_login_btn">Войти через Telegram</string>
+    <string name="bot_login_wait">Жду подтверждения в Telegram… Нажми «Запустить» в боте и возвращайся.</string>
+    <string name="bot_login_again">Открыть Telegram ещё раз</string>
+    <string name="bot_logout">Выйти</string>
+    <string name="bot_style">Стиль</string>
+    <string name="bot_size">Формат</string>
+    <string name="bot_cancel_job">Отменить</string>
+    <string name="bot_my_arts">Мои арты</string>
+    <string name="bot_my_arts_empty">Здесь появятся твои арты — и нарисованные в приложении, и в боте.</string>
+    <string name="bot_bonus">🎁 Бонусные: %1$d</string>
+    <string name="bot_paid">🍪 Купленные: %1$d</string>
+    <string name="bot_sub">👑 %1$s · до %2$s</string>
+    <string name="bot_packs_title">Пакеты и подписки</string>
+    <string name="bot_packs_note">Оплата звёздами ⭐ проходит в Telegram — откроется окно оплаты бота. Баланс общий с ботом.</string>
+    <string name="bot_pack_item">%1$d генераций</string>
+    <string name="bot_sub_daily">%1$d в день</string>
+    <string name="bot_to_prompt">В описание</string>
+    <string name="bot_in_tg_too">Этот арт также пришёл тебе в Telegram</string>
+    <string name="bot_sale">🔥 Скидка %1$d%% до %2$s</string>
+    <string name="bot_out">Генерации на сегодня закончились</string>
 </resources>

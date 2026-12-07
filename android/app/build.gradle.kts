@@ -26,8 +26,8 @@ android {
         applicationId = "io.github.artraccoonis.studio"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         // Адрес сайта, откуда приложение берёт галерею.
         buildConfigField("String", "SITE_URL", "\"https://artraccoonis-jpg.github.io/\"")
         // Адрес HTTP-API арт-бота. Пусто — генерация уходит в бота @RaccoonasBot в Telegram.
@@ -154,5 +154,6 @@ dependencies {
     testImplementation("androidx.compose.ui:ui-test-junit4")
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.43.0")
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.43.0")
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

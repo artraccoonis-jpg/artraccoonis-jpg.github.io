@@ -82,10 +82,15 @@ fun AppRoot(vm: MainViewModel) {
     val wide = LocalConfiguration.current.screenWidthDp >= 600
 
     LaunchedEffect(event) {
-        val e = event as? UiEvent.Message ?: return@LaunchedEffect
+        val e = event ?: return@LaunchedEffect
         vm.consumeEvent()
         snackbar.currentSnackbarData?.dismiss()
-        snackbar.showSnackbar(if (e.arg != null) context.getString(e.res, e.arg) else context.getString(e.res))
+        snackbar.showSnackbar(
+            when (e) {
+                is UiEvent.Text -> e.text
+                is UiEvent.Message -> if (e.arg != null) context.getString(e.res, e.arg) else context.getString(e.res)
+            },
+        )
     }
     val message: (Int) -> Unit = { if (it != 0) vm.events.value = UiEvent.Message(it) }
 
@@ -103,7 +108,7 @@ fun AppRoot(vm: MainViewModel) {
             holder.SaveableStateProvider(t) {
                 when (t) {
                     0 -> GalleryScreen(vm, gridState, pad)
-                    1 -> CreateScreen(pad, message)
+                    1 -> CreateScreen(pad, message, onText = { vm.events.value = UiEvent.Text(it) })
                     2 -> FavoritesScreen(vm, pad) { tab = 0 }
                     else -> StudioScreen(vm, pad)
                 }

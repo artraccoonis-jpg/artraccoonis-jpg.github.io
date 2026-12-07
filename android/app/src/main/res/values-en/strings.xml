@@ -130,4 +130,31 @@
         <item>Night city in the rain, neon signs, rooftop view</item>
         <item>Knight in silver armor by a campfire under a starry sky</item>
     </string-array>
+    <string name="bot_unreachable">The bot is unavailable right now. Try again a bit later 🦝</string>
+    <string name="bot_relogin">Please sign in with Telegram again</string>
+    <string name="bot_linked">Done! Your Telegram account is connected 🦝</string>
+    <string name="bot_cancelled">Cancelled — the generation was returned to your balance.</string>
+    <string name="bot_failed_refund">Could not draw — the generation was returned to your balance.</string>
+    <string name="bot_login_title">Sign in with Telegram</string>
+    <string name="bot_login_text">Confirm once in the bot and draw right here: same balance and 5 free a day, same queue, your arts both in the app and in Telegram.</string>
+    <string name="bot_login_btn">Sign in with Telegram</string>
+    <string name="bot_login_wait">Waiting for confirmation in Telegram… Tap “Start” in the bot and come back.</string>
+    <string name="bot_login_again">Open Telegram again</string>
+    <string name="bot_logout">Sign out</string>
+    <string name="bot_style">Style</string>
+    <string name="bot_size">Format</string>
+    <string name="bot_cancel_job">Cancel</string>
+    <string name="bot_my_arts">My arts</string>
+    <string name="bot_my_arts_empty">Your arts will appear here — both from the app and from the bot.</string>
+    <string name="bot_bonus">🎁 Bonus: %1$d</string>
+    <string name="bot_paid">🍪 Purchased: %1$d</string>
+    <string name="bot_sub">👑 %1$s · until %2$s</string>
+    <string name="bot_packs_title">Packs &amp; subscriptions</string>
+    <string name="bot_packs_note">Stars ⭐ payments happen in Telegram — the payment window of the bot will open. The balance is shared with the bot.</string>
+    <string name="bot_pack_item">%1$d generations</string>
+    <string name="bot_sub_daily">%1$d a day</string>
+    <string name="bot_to_prompt">To prompt</string>
+    <string name="bot_in_tg_too">This art was also sent to you in Telegram</string>
+    <string name="bot_sale">🔥 %1$d%% off until %2$s</string>
+    <string name="bot_out">No generations left for today</string>
 </resources>

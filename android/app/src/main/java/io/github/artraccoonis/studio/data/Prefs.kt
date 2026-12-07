@@ -23,6 +23,9 @@ class Prefs(private val context: Context) {
         val SEEN = intPreferencesKey("seen_max")
         val DEVICE = stringPreferencesKey("device_id")
         val HISTORY = stringPreferencesKey("bot_history")
+        val RELAY = stringPreferencesKey("relay_url")
+        val TOKEN = stringPreferencesKey("bot_token")
+        val BOTNAME = stringPreferencesKey("bot_name")
     }
 
     val favorites: Flow<Set<String>> = context.store.data.map { it[K.FAV] ?: emptySet() }
@@ -30,6 +33,13 @@ class Prefs(private val context: Context) {
     val slideSeconds: Flow<Int> = context.store.data.map { it[K.SLIDE] ?: 4 }
     val notify: Flow<Boolean> = context.store.data.map { it[K.NOTIFY] ?: false }
     val history: Flow<String> = context.store.data.map { it[K.HISTORY] ?: "[]" }
+    val relayUrl: Flow<String> = context.store.data.map { it[K.RELAY] ?: "" }
+    val botToken: Flow<String> = context.store.data.map { it[K.TOKEN] ?: "" }
+    val botName: Flow<String> = context.store.data.map { it[K.BOTNAME] ?: "" }
+
+    suspend fun setRelayUrl(v: String) = context.store.edit { it[K.RELAY] = v }
+    suspend fun setBotToken(v: String) = context.store.edit { it[K.TOKEN] = v }
+    suspend fun setBotName(v: String) = context.store.edit { it[K.BOTNAME] = v }
 
     suspend fun toggleFavorite(file: String): Boolean {
         var added = false

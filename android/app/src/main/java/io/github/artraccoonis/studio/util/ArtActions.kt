@@ -30,15 +30,23 @@ object ArtActions {
         }
     }
 
+    private fun mime(data: ByteArray) = if (data.size > 4 && data[1] == 'P'.code.toByte() && data[2] == 'N'.code.toByte()) "png" else "jpg"
+
     /** Сохраняет оригинал в «Галерея → Pictures/ArtRaccoon». */
-    suspend fun saveToGallery(context: Context, url: String, name: String): Boolean = runCatching {
-        val data = bytes(context, url)
+    suspend fun saveToGallery(context: Context, url: String, name: String): Boolean =
+        runCatching { saveBytes(context, bytes(context, url), name) }.getOrDefault(false)
+
+    suspend fun saveFile(context: Context, file: File, name: String): Boolean =
+        runCatching { saveBytes(context, withContext(Dispatchers.IO) { file.readBytes() }, name) }.getOrDefault(false)
+
+    private suspend fun saveBytes(context: Context, data: ByteArray, name: String): Boolean = runCatching {
+        val ext = mime(data)
         withContext(Dispatchers.IO) {
-            val file = "ArtRaccoon-$name.jpg"
+            val file = "ArtRaccoon-$name.$ext"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, file)
-                    put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                    put(MediaStore.Images.Media.MIME_TYPE, "image/$ext".replace("jpg", "jpeg"))
                     put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/ArtRaccoon")
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
@@ -54,14 +62,19 @@ object ArtActions {
                 dir.mkdirs()
                 val out = File(dir, file)
                 out.writeBytes(data)
-                android.media.MediaScannerConnection.scanFile(context, arrayOf(out.path), arrayOf("image/jpeg"), null)
+                android.media.MediaScannerConnection.scanFile(context, arrayOf(out.path), null, null)
             }
         }
         true
     }.getOrDefault(false)
 
-    suspend fun setWallpaper(context: Context, url: String, target: WallpaperTarget): Boolean = runCatching {
-        val data = bytes(context, url)
+    suspend fun setWallpaper(context: Context, url: String, target: WallpaperTarget): Boolean =
+        runCatching { wallpaperBytes(context, bytes(context, url), target) }.getOrDefault(false)
+
+    suspend fun setWallpaperFile(context: Context, file: File, target: WallpaperTarget): Boolean =
+        runCatching { wallpaperBytes(context, withContext(Dispatchers.IO) { file.readBytes() }, target) }.getOrDefault(false)
+
+    private suspend fun wallpaperBytes(context: Context, data: ByteArray, target: WallpaperTarget): Boolean = runCatching {
         withContext(Dispatchers.IO) {
             val bmp = BitmapFactory.decodeByteArray(data, 0, data.size)!!
             val wm = WallpaperManager.getInstance(context)
@@ -76,16 +89,22 @@ object ArtActions {
     }.getOrDefault(false)
 
     /** Делится самой картинкой (а не только ссылкой) — с подписью и ссылкой на пост. */
-    suspend fun shareImage(context: Context, url: String, name: String, text: String): Boolean = runCatching {
-        val data = bytes(context, url)
+    suspend fun shareImage(context: Context, url: String, name: String, text: String): Boolean =
+        runCatching { shareBytes(context, bytes(context, url), name, text) }.getOrDefault(false)
+
+    suspend fun shareFile(context: Context, file: File, name: String, text: String): Boolean =
+        runCatching { shareBytes(context, withContext(Dispatchers.IO) { file.readBytes() }, name, text) }.getOrDefault(false)
+
+    private suspend fun shareBytes(context: Context, data: ByteArray, name: String, text: String): Boolean = runCatching {
+        val ext = mime(data)
         val uri = withContext(Dispatchers.IO) {
             val dir = File(context.cacheDir, "shared").apply { mkdirs() }
-            val f = File(dir, "ArtRaccoon-$name.jpg")
+            val f = File(dir, "ArtRaccoon-$name.$ext")
             f.writeBytes(data)
             FileProvider.getUriForFile(context, context.packageName + ".files", f)
         }
         val send = Intent(Intent.ACTION_SEND).apply {
-            type = "image/jpeg"
+            type = if (ext == "png") "image/png" else "image/jpeg"
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(Intent.EXTRA_TEXT, text)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
