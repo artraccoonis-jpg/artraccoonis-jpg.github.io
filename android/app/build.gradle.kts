@@ -26,12 +26,12 @@ android {
         applicationId = "io.github.artraccoonis.studio"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
         // Адрес сайта, откуда приложение берёт галерею.
         buildConfigField("String", "SITE_URL", "\"https://artraccoonis-jpg.github.io/\"")
         // Адрес HTTP-API арт-бота. Пусто — генерация уходит в бота @RaccoonasBot в Telegram.
-        // Можно задать при сборке: ./gradlew assembleRelease -PbotApiUrl=https://…/
+        // Можно задать при сборке: ./gradlew assembleRelease -PbotApiUrl=https://raccoon-box.tail802dc4.ts.net/
         buildConfigField("String", "BOT_API_URL", "\"${project.findProperty("botApiUrl") ?: ""}\"")
     }
 
