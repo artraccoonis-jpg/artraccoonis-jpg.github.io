@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ArtRaccoon</string>
+
+    <string name="tab_gallery">Галерея</string>
+    <string name="tab_create">Создать</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_studio">Студия</string>
+
+    <string name="hero_kicker">anime art studio · SFW</string>
+    <string name="hero_title">ArtRaccoon studio</string>
+    <string name="hero_text">Команда Енота: атмосферные аниме-арты — девушки-кошки, ведьмы и Хеллоуин, фэнтези, ночной город и любимые герои.</string>
+    <string name="random_art">Случайный</string>
+    <string name="slideshow">Слайдшоу</string>
+    <string name="art_of_day">Арт дня</string>
+    <string name="art_of_day_hint">Меняется каждые сутки</string>
+    <string name="open">Открыть</string>
+    <string name="post_in_tg">Пост в Telegram</string>
+    <string name="search_hint">Поиск по артам</string>
+    <string name="cat_all">Все</string>
+    <string name="cat_neko">Неко</string>
+    <string name="cat_hw">Ведьмы и Хеллоуин</string>
+    <string name="cat_fantasy">Фэнтези</string>
+    <string name="cat_city">Ночной город</string>
+    <string name="cat_heroes">Герои</string>
+    <string name="cat_girls">Аниме-девушки</string>
+    <string name="nothing_found">Ничего не нашлось</string>
+    <string name="arts_count">%1$d артов</string>
+    <string name="offline_note">Нет сети — показываю сохранённое</string>
+    <string name="new_arts_loaded">Новых артов: %1$d</string>
+
+    <string name="fav_add">В избранное</string>
+    <string name="fav_remove">В избранном</string>
+    <string name="fav_added">Добавлено в избранное</string>
+    <string name="fav_removed">Убрано из избранного</string>
+    <string name="fav_empty_title">Пока пусто</string>
+    <string name="fav_empty_text">Нажми ♡ на любом арте — он появится здесь. Избранное хранится только на этом устройстве.</string>
+    <string name="go_to_gallery">В галерею</string>
+
+    <string name="back">Назад</string>
+    <string name="download">Скачать</string>
+    <string name="wallpaper">Обои</string>
+    <string name="share">Поделиться</string>
+    <string name="telegram">Telegram</string>
+    <string name="pause">Пауза</string>
+    <string name="saved_to_gallery">Сохранено в Галерею → ArtRaccoon</string>
+    <string name="save_failed">Не получилось сохранить</string>
+    <string name="wallpaper_title">Поставить на обои</string>
+    <string name="wallpaper_home">Главный экран</string>
+    <string name="wallpaper_lock">Экран блокировки</string>
+    <string name="wallpaper_both">Оба экрана</string>
+    <string name="wallpaper_done">Обои установлены 🦝</string>
+    <string name="wallpaper_failed">Не получилось поставить обои</string>
+    <string name="loading">Загрузка…</string>
+    <string name="share_text">%1$s — ArtRaccoon studio</string>
+    <string name="cancel">Отмена</string>
+
+    <string name="bot_title">Арт-бот @RaccoonasBot</string>
+    <string name="bot_tagline">🦝🎨 Нарисую что угодно по описанию.</string>
+    <string name="bot_free">5 бесплатных в день</string>
+    <string name="bot_queue">Общая очередь</string>
+    <string name="bot_stars">Пакеты за ⭐</string>
+    <string name="bot_prompt_hint">Опиши, что хочешь увидеть…</string>
+    <string name="bot_ideas">Идеи</string>
+    <string name="bot_generate">Нарисовать</string>
+    <string name="bot_send_tg">Отправить боту</string>
+    <string name="bot_tg_note">Бот пришлёт картинку прямо в Telegram. Описание уже скопировано — если оно не появилось в поле ввода, просто вставь его.</string>
+    <string name="bot_copied">Описание скопировано</string>
+    <string name="bot_quota">Бесплатно сегодня: %1$d из %2$d</string>
+    <string name="bot_credits">Пакетных генераций: %1$d</string>
+    <string name="bot_quota_empty">Бесплатные на сегодня закончились. Завтра будет ещё 5 — или возьми пакет за ⭐ в боте.</string>
+    <string name="bot_buy">Пакеты и подписки</string>
+    <string name="bot_queued">В очереди: %1$d-й</string>
+    <string name="bot_drawing">Рисую…</string>
+    <string name="bot_done">Готово 🦝</string>
+    <string name="bot_failed">Не получилось: %1$s</string>
+    <string name="bot_history">Мои запросы</string>
+    <string name="bot_history_empty">Здесь будут твои описания и арты.</string>
+    <string name="bot_repeat">Повторить</string>
+    <string name="bot_rules">Пользуясь ботом, ты соглашаешься не создавать запрещённый контент и контент с несовершеннолетними.</string>
+    <string name="bot_open">Открыть бота</string>
+    <string name="bot_sent">Отправлено в Telegram</string>
+    <string name="clear">Очистить</string>
+
+    <string name="studio_about">О студии</string>
+    <string name="about_raccoon_t">🦝 Привет! Я Енот</string>
+    <string name="about_raccoon">Основатель команды ArtRaccoon и цифровой художник, который создаёт арты с помощью нейросетей, а иногда и вручную.</string>
+    <string name="about_what_t">🎨 Что мы делаем</string>
+    <string name="about_what">Атмосферные SFW аниме-арты для Telegram-галереи, арты на заказ, собственного арт-бота и истории.</string>
+    <string name="about_where_t">🍂 Где смотреть</string>
+    <string name="about_where">Главная площадка — канал ArtRaccoon studio. Работы также появляются на Pinterest.</string>
+    <string name="studio_team">Команда</string>
+    <string name="team_raccoon">Основатель и нейрохудожник студии.</string>
+    <string name="team_victoria">Писатель команды. В канале «Истории Виктории» создаёт книгу и делится мыслями.</string>
+    <string name="team_aelita">Реклама и взаимопиар студии.</string>
+    <string name="team_all">Навигационный канал команды Raccoon — все проекты и участники.</string>
+    <string name="studio_projects">Проекты</string>
+    <string name="proj_gallery">Telegram-галерея студии: новые аниме-арты.</string>
+    <string name="proj_bot">Арт-бот студии: нарисует что угодно по описанию.</string>
+    <string name="proj_stories">Книга и тексты писателя команды.</string>
+    <string name="proj_mail">Заказы, отзывы и комментарии — анонимно для всех, кроме нейрохудожника.</string>
+    <string name="proj_boosty">Поддержать студию.</string>
+    <string name="studio_order">Заказать арт / ВП</string>
+    <string name="order_art">🎁 Заказ арта</string>
+    <string name="order_art_text">Напиши в «Енотью почту» — заказы, отзывы и пожелания.</string>
+    <string name="order_ads">🤝 Реклама и ВП</string>
+    <string name="order_ads_text">По рекламе и взаимопиару — @ArtRaccoons.</string>
+    <string name="order_offer">📜 Публичная оферта</string>
+    <string name="order_offer_text">Условия заказов, донатов и контента.</string>
+    <string name="studio_faq">Вопросы</string>
+    <string name="faq_q1">Можно ли поставить арт на обои?</string>
+    <string name="faq_a1">Да, для личного использования: открой арт и нажми «Обои» или «Скачать». При публикации укажи ArtRaccoon и ссылку на канал.</string>
+    <string name="faq_q2">Все персонажи взрослые?</string>
+    <string name="faq_a2">Да. Все персонажи — взрослые, контент — SFW.</string>
+    <string name="faq_q3">Как сделать свой арт?</string>
+    <string name="faq_a3">Вкладка «Создать» — достаточно описания. Каждый день доступно 5 бесплатных генераций.</string>
+    <string name="faq_q4">Как поддержать студию?</string>
+    <string name="faq_a4">Подпишись на галерею, поделись артом с друзьями или поддержи нас на Boosty.</string>
+    <string name="faq_q5">Где хранится «Избранное»?</string>
+    <string name="faq_a5">Только на этом устройстве. Мы ничего не собираем.</string>
+    <string name="studio_settings">Настройки</string>
+    <string name="set_accent">Цвет акцента</string>
+    <string name="set_slideshow">Скорость слайдшоу: %1$d с</string>
+    <string name="set_notify">Уведомлять о новых артах</string>
+    <string name="set_notify_hint">Раз в несколько часов проверяю галерею</string>
+    <string name="set_privacy">Конфиденциальность</string>
+    <string name="set_terms">Условия</string>
+    <string name="set_site">Сайт студии</string>
+    <string name="version">Версия %1$s · © 2026 ArtRaccoon studio 🦝</string>
+
+    <string name="notif_channel">Новые арты</string>
+    <string name="notif_title">Новый арт в галерее 🦝</string>
+    <string name="notif_title_many">Новых артов: %1$d 🦝</string>
+    <string name="widget_name">Арт дня</string>
+    <string name="widget_desc">Каждый день новый арт ArtRaccoon</string>
+    <string-array name="bot_ideas_list">
+        <item>Девушка-кошка с бумажным фонариком на ночной неоновой улице</item>
+        <item>Девушка-кошка в светлом худи сидит в мастерской художника</item>
+        <item>Беловолосая девушка в белом платье на балконе старинного города</item>
+        <item>Ведьма с тыквенным фонарём в осеннем лесу, туман и светлячки</item>
+        <item>Эльфийка-лучница на мосту над водопадом, закат</item>
+        <item>Ночной город под дождём, неоновые вывески, вид с крыши</item>
+        <item>Рыцарь в серебряных доспехах у костра под звёздным небом</item>
+    </string-array>
+</resources>
